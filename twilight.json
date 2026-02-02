@@ -13,37 +13,58 @@
         "unite-cards-height",
         "component-featured-products",
         "component-fixed-banner",
+        "component-fixed-products",
         "component-products-slider",
         "component-photos-slider",
+        "component-parallax-background",
         "component-testimonials",
+        "component-square-photos",
         "component-store-features",
+        "component-youtube",
+        "menu-images",
         "filters"
+    ],
+    "settings": [
+        {
+            "id": "header_is_sticky",
+            "label": "تثبت القائمة الرئيسية أعلى الصفحة",
+            "type": "boolean",
+            "format": "switch",
+            "value": true,
+            "selected": true
+        },
+        {
+            "id": "footer_is_dark",
+            "label": "الوضع الداكن",
+            "type": "boolean",
+            "format": "switch",
+            "value": true,
+            "selected": false
+        },
+        {
+            "id": "sticky_add_to_cart",
+            "label": "تثبيت زر الإضافة والكمية أسفل شاشة الجوال",
+            "type": "boolean",
+            "format": "switch",
+            "value": true,
+            "selected": true
+        }
     ],
     "components": [
         {
-            "key": "elite-hero-section",
-            "title": {
-                "en": "Elite Luxury Hero",
-                "ar": "قسم إيليت التعريفي الفاخر"
-            },
+            "key": "elite-luxury-hero",
+            "title": { "ar": "قسم إيليت التعريفي الفخم", "en": "Elite Luxury Hero" },
             "icon": "sicon-star",
             "path": "home.elite-hero",
             "fields": [
-                {
-                    "id": "title",
-                    "type": "string",
-                    "label": "العنوان الرئيسي",
-                    "format": "text",
-                    "value": "نحن لا نبيع مجرد منتجات، نحن نبتكر تجربة إيليت تليق بك."
-                },
-                {
-                    "id": "description",
-                    "type": "string",
-                    "label": "الوصف التعريفي",
-                    "format": "textarea",
-                    "value": "في متجرنا، ندمج بين فخامة التصميم وسهولة التكنولوجيا لنقدم لك رحلة تسوق لا تُنسى."
-                }
+                { "id": "title", "type": "string", "label": "العنوان", "format": "text", "value": "نحن لا نبيع مجرد منتجات، نحن نبتكر تجربة إيليت تليق بك." },
+                { "id": "description", "type": "string", "label": "الوصف", "format": "textarea", "value": "في متجرنا، نؤمن أن التسوق ليس مجرد عملية شراء، بل هو رحلة تبحث فيها عن التميز." }
             ]
         }
-    ]
+    ],
+    "support_url": "https://salla.com/",
+    "description": {
+        "ar": "مجموعة كبيرة من المزايا لدعم تجارتك وتقديم تجربة تسوق مثيرة لعملائك",
+        "en": "A wide range of features to support your business and provide an exciting shopping experience for your customers"
+    }
 }

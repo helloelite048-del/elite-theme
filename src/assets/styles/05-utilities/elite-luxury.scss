@@ -1,42 +1,81 @@
-/* * Elite Theme - Luxury Styles
- * المجلد: 05-utilities
+/* * Elite Theme - Ultimate Luxury Style 2026
+ * المجلد: 05-utilities/_elite-luxury.scss
  */
 
-// متغيرات النيون والزجاج
+// 1. المتغيرات الموحدة
 $elite-cyan: #00f2ff;
 $elite-dark: #0a0a0a;
+$glass-bg: rgba(255, 255, 255, 0.03);
+$glass-border: rgba(255, 255, 255, 0.1);
 
-// تأثير الزجاج الفخم (Glassmorphism)
+// 2. بطاقة الزجاج الفخمة (Glassmorphism)
 .elite-glass-card {
-    background: rgba(255, 255, 255, 0.03) !important;
-    backdrop-filter: blur(15px);
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    @apply rounded-[2rem] transition-all duration-500;
+    position: relative;
+    background: $glass-bg !important;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid $glass-border !important;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    @apply rounded-[2rem] transition-all duration-500 overflow-hidden;
+    
+    &::after {
+        content: "";
+        position: absolute;
+        top: -50%; left: -50%; width: 200%; height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%);
+        pointer-events: none;
+    }
 
     &:hover {
         border-color: rgba($elite-cyan, 0.4) !important;
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
         transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
     }
 }
 
-// عناوين النيون
+// 3. عناوين النيون المتدرجة
 .elite-title {
-    @apply font-black tracking-tight;
-    background: linear-gradient(to bottom, #ffffff, #888888);
+    background: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.4) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-}
-
-// تعديل أزرار سلة لتصبح فخمة
-.s-button-primary {
-    background: $elite-cyan !important;
-    color: #000 !important;
-    box-shadow: 0 0 15px rgba($elite-cyan, 0.3) !important;
-    @apply font-bold rounded-xl transition-all duration-300;
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.1));
+    @apply font-black tracking-tight transition-all duration-700;
 
     &:hover {
-        box-shadow: 0 0 25px $elite-cyan !important;
-        @apply -translate-y-0.5;
+        filter: drop-shadow(0 0 20px rgba($elite-cyan, 0.4));
+    }
+}
+
+// 4. تحسين الأيقونات (Neon Glow)
+.feature-item i, .group i {
+    filter: drop-shadow(0 0 8px rgba($elite-cyan, 0.5));
+    @apply transition-transform duration-300;
+}
+
+.group:hover i { @apply scale-125; }
+
+// 5. أنيميشن الظهور (Reveal)
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    
+    &.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+// 6. الزر الرئيسي (Elite Button)
+.s-button-primary {
+    @apply relative overflow-hidden transition-all duration-300 font-bold rounded-xl;
+    background-color: $elite-cyan !important;
+    border: none !important;
+    color: #000 !important;
+    box-shadow: 0 10px 20px rgba($elite-cyan, 0.2);
+
+    &:hover {
+        box-shadow: 0 0 30px rgba($elite-cyan, 0.6);
+        @apply -translate-y-1;
     }
 }

@@ -6,9 +6,32 @@
 | page.slug        | string     | ex: "cat.show"                                                      |
 #}
 {% extends "layouts.master" %}
+
 {% block content %}
+    {# مكونات سلة الافتراضية المضافة من لوحة التحكم #}
     {% component home %}
+
+    {# قسم إيليت الفخم - سيظهر أسفل المكونات #}
+    <div class="elite-hero-container reveal">
+        {% component 'home.elite-hero' %}
+    </div>
 {% endblock %}
+
 {% block scripts %}
     <script defer src="{{ 'home.js' | asset }}"></script>
+    
+    {# كود تحريك القسم عند التمرير لجعل المتجر يبدو حيوياً #}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+    </script>
 {% endblock %}

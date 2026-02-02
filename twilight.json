@@ -53,12 +53,27 @@
     "components": [
         {
             "key": "elite-luxury-hero",
-            "title": { "ar": "قسم إيليت التعريفي الفخم", "en": "Elite Luxury Hero" },
+            "title": { 
+                "ar": "قسم إيليت التعريفي الفخم", 
+                "en": "Elite Luxury Hero" 
+            },
             "icon": "sicon-star",
             "path": "home.elite-hero",
             "fields": [
-                { "id": "title", "type": "string", "label": "العنوان", "format": "text", "value": "نحن لا نبيع مجرد منتجات، نحن نبتكر تجربة إيليت تليق بك." },
-                { "id": "description", "type": "string", "label": "الوصف", "format": "textarea", "value": "في متجرنا، نؤمن أن التسوق ليس مجرد عملية شراء، بل هو رحلة تبحث فيها عن التميز." }
+                { 
+                    "id": "title", 
+                    "type": "string", 
+                    "label": "العنوان", 
+                    "format": "text", 
+                    "value": "نحن لا نبيع مجرد منتجات، نحن نبتكر تجربة إيليت تليق بك." 
+                },
+                { 
+                    "id": "description", 
+                    "type": "string", 
+                    "label": "الوصف", 
+                    "format": "textarea", 
+                    "value": "في متجرنا، نؤمن أن التسوق ليس مجرد عملية شراء، بل هو رحلة تبحث فيها عن التميز." 
+                }
             ]
         }
     ],

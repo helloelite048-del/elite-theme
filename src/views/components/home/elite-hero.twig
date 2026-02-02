@@ -1,0 +1,51 @@
+{#
+| Variable     | Type   | Description                     |
+|--------------|--------|---------------------------------|
+| component    | object | يحتوي على الحقول من config.json |
+#}
+
+<section class="elite-hero-section reveal my-12 container">
+    <div class="elite-glass-card p-10 md:p-16 text-center border border-white/10 bg-white/5 backdrop-blur-2xl rounded-[2.5rem] shadow-2xl">
+        
+        {# الوسم العلوي الصغير #}
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-8 rounded-full bg-cyan-500/10 border border-cyan-500/20">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+            </span>
+            <span class="text-cyan-400 text-[10px] font-bold uppercase tracking-[0.2em]">Exclusive Elite Experience</span>
+        </div>
+        
+        {# العنوان الرئيسي - يقرأ من لوحة التحكم #}
+        <h2 class="elite-title text-4xl md:text-7xl mb-8 tracking-tighter leading-tight font-black">
+            {{ component.title|raw }}
+        </h2>
+        
+        {# الوصف - يقرأ من لوحة التحكم #}
+        <p class="text-gray-400 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed mb-12">
+            {{ component.description }}
+        </p>
+
+        {# أيقونات المزايا الفخمة #}
+        <div class="flex flex-wrap justify-center gap-10 mt-4 border-t border-white/5 pt-10">
+            <div class="flex flex-col items-center gap-3 group">
+                <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-cyan-500/20 transition-colors">
+                    <i class="sicon-diamond text-cyan-400 text-xl"></i>
+                </div>
+                <span class="text-xs font-medium text-gray-500 tracking-widest uppercase">Luxury Quality</span>
+            </div>
+            <div class="flex flex-col items-center gap-3 group">
+                <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-cyan-500/20 transition-colors">
+                    <i class="sicon-shipping text-cyan-400 text-xl"></i>
+                </div>
+                <span class="text-xs font-medium text-gray-500 tracking-widest uppercase">Fast Shipping</span>
+            </div>
+            <div class="flex flex-col items-center gap-3 group">
+                <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-cyan-500/20 transition-colors">
+                    <i class="sicon-shield-check text-cyan-400 text-xl"></i>
+                </div>
+                <span class="text-xs font-medium text-gray-500 tracking-widest uppercase">Secure Elite</span>
+            </div>
+        </div>
+    </div>
+</section>

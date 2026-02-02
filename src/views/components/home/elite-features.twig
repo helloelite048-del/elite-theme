@@ -1,0 +1,20 @@
+<section class="elite-features-section reveal my-16 container">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        {% set features = [
+            {'icon': 'sicon-shipping-fast', 'title': 'شحن سريع', 'desc': 'توصيل لباب البيت'},
+            {'icon': 'sicon-shield-check', 'title': 'دفع آمن', 'desc': 'تشفير بيانات 100%'},
+            {'icon': 'sicon-refresh', 'title': 'استرجاع سهل', 'desc': 'سياسة مرنة وعادلة'},
+            {'icon': 'sicon-headset', 'title': 'دعم 24/7', 'desc': 'متواجدون دائماً لأجلك'}
+        ] %}
+        
+        {% for feature in features %}
+        <div class="elite-glass-card p-6 text-center group hover:bg-cyan-500/5 transition-all">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-white/5 flex items-center justify-center group-hover:shadow-[0_0_20px_rgba(0,242,255,0.3)]">
+                <i class="{{ feature.icon }} text-2xl text-cyan-400"></i>
+            </div>
+            <h3 class="text-white font-bold mb-2">{{ feature.title }}</h3>
+            <p class="text-gray-500 text-xs">{{ feature.desc }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>

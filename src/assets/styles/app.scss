@@ -95,3 +95,16 @@
 @import 'mmenu-light/dist/mmenu-light.css';
 @import './05-utilities/elite-luxury';
 
+.elite-glass-card {
+    will-change: transform, opacity; // يخبر المتصفح بالاستعداد للتحريك
+    transform: translateZ(0); // تفعيل تسريع الجرافيك (Hardware Acceleration)
+}
+// منع اهتزاز الصفحة أثناء تحميل الخطوط أو الصور
+img {
+    content-visibility: auto; // لا يتم رندر الصور خارج الشاشة إلا عند الحاجة
+}
+
+.s-slider-container {
+    aspect-ratio: 16 / 9; // حجز مساحة للسلايدر قبل تحميل الصور لضمان ثبات الصفحة
+    background: #0f0f0f;
+}

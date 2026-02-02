@@ -1,0 +1,42 @@
+/* * Elite Theme - Luxury Styles
+ * المجلد: 05-utilities
+ */
+
+// متغيرات النيون والزجاج
+$elite-cyan: #00f2ff;
+$elite-dark: #0a0a0a;
+
+// تأثير الزجاج الفخم (Glassmorphism)
+.elite-glass-card {
+    background: rgba(255, 255, 255, 0.03) !important;
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    @apply rounded-[2rem] transition-all duration-500;
+
+    &:hover {
+        border-color: rgba($elite-cyan, 0.4) !important;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        transform: translateY(-5px);
+    }
+}
+
+// عناوين النيون
+.elite-title {
+    @apply font-black tracking-tight;
+    background: linear-gradient(to bottom, #ffffff, #888888);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+// تعديل أزرار سلة لتصبح فخمة
+.s-button-primary {
+    background: $elite-cyan !important;
+    color: #000 !important;
+    box-shadow: 0 0 15px rgba($elite-cyan, 0.3) !important;
+    @apply font-bold rounded-xl transition-all duration-300;
+
+    &:hover {
+        box-shadow: 0 0 25px $elite-cyan !important;
+        @apply -translate-y-0.5;
+    }
+}

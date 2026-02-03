@@ -5,6 +5,12 @@
     },
     "repository": "https://github.com/helloelite048-del/theme-elite.git",
     "author_email": "helloelite048@gmail.com",
+    "colors": {
+        "primary": "#D4AF37",
+        "secondary": "#F9E4B7",
+        "background": "#000000",
+        "text": "#FFFFFF"
+    },
     "features": [
         "mega-menu",
         "fonts",
@@ -39,7 +45,7 @@
             "type": "boolean",
             "format": "switch",
             "value": true,
-            "selected": false
+            "selected": true
         },
         {
             "id": "sticky_add_to_cart",
@@ -48,6 +54,18 @@
             "format": "switch",
             "value": true,
             "selected": true
+        },
+        {
+            "id": "theme_font",
+            "label": "الخط الافتراضي",
+            "type": "string",
+            "value": "apple-system"
+        },
+        {
+            "id": "border_radius",
+            "label": "انحناء الزوايا",
+            "type": "string",
+            "value": "20px"
         }
     ],
     "components": [
@@ -79,7 +97,7 @@
     ],
     "support_url": "https://salla.com/",
     "description": {
-        "ar": "مجموعة كبيرة من المزايا لدعم تجارتك وتقديم تجربة تسوق مثيرة لعملائك",
-        "en": "A wide range of features to support your business and provide an exciting shopping experience for your customers"
+        "ar": "ثيم إيليت الفاخر: تجربة تسوق ملكية باللون الأسود والذهبي بنمط أبل.",
+        "en": "Elite Luxury Theme: A royal shopping experience in Black & Gold, Apple style."
     }
 }

@@ -8,21 +8,23 @@
 {% extends "layouts.master" %}
 
 {% block content %}
-    {# مكونات سلة الافتراضية المضافة من لوحة التحكم #}
-    {% component home %}
-
-    {# قسم إيليت الفخم - سيظهر أسفل المكونات #}
-    <div class="elite-hero-container reveal">
+    {# 1. قسم إيليت الفخم (واجهة المتجر) #}
+    <div class="elite-hero-container reveal animate-on-load">
         {% component 'home.elite-hero' %}
+    </div>
+
+    {# 2. مكونات سلة التلقائية (التي يضيفها التاجر من لوحة التحكم) #}
+    <div class="salla-home-components">
+        {% component home %}
     </div>
 {% endblock %}
 
 {% block scripts %}
     <script defer src="{{ 'home.js' | asset }}"></script>
     
-    {# كود تحريك القسم عند التمرير لجعل المتجر يبدو حيوياً #}
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            // تأثير الظهور التدريجي عند التمرير
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
@@ -34,4 +36,23 @@
             document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
         });
     </script>
+
+    <style>
+        /* إضافة حركة انسيابية للقسم عند التحميل */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .animate-on-load {
+            animation: eliteFadeIn 1.2s forwards;
+        }
+        @keyframes eliteFadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
 {% endblock %}

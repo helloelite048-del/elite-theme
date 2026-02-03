@@ -1,48 +1,41 @@
 /**
  * 💎 ELITE THEME - APPLE LUXURY EDITION
- * This file maintains Salla's core structure with Elite's premium styling.
+ * Optimized & Organized for Salla Twilight
 */
 
-/* --- 1. CORE STRUCTURE (Salla Framework) --- */
+/* --- 1. CORE STRUCTURE & IMPORTS --- */
 @import './01-settings/tailwind';
 @import './01-settings/fonts';
 @import './01-settings/global';
 @import './01-settings/breakpoints';
-
 @import './02-generic/reset';
 @import './02-generic/common';
 @import './02-generic/animations';
 @import './02-generic/rtl';
-
 @import './03-elements/buttons';
 @import './03-elements/form';
-
 @import './04-components/header';
 @import './04-components/footer';
 @import './04-components/home-blocks';
 @import './04-components/product';
 @import './04-components/slider';
-
 @import './05-utilities/elite-luxury';
 
-/* --- 2. ELITE UX & SMOOTH SCROLLING --- */
+/* --- 2. ELITE UX & PERFORMANCE --- */
 html {
-    scroll-behavior: smooth; /* تحسين السكرول */
-    -webkit-font-smoothing: antialiased; /* تنعيم الخطوط بنمط أبل */
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
     background-color: #000000;
 }
 
-/* تحسين الأداء ومنع الاهتزاز */
 .elite-glass-card {
     will-change: transform, opacity;
     transform: translateZ(0);
 }
 
-img {
-    content-visibility: auto; /* رندر ذكي للصور */
-}
+img { content-visibility: auto; }
 
-/* --- 3. APPLE GLASS CART (سلة المشتريات) --- */
+/* --- 3. APPLE GLASS CART & UI COMPONENTS --- */
 .s-cart-summary, .s-cart-drawer {
     background: rgba(10, 10, 10, 0.8) !important;
     backdrop-filter: blur(20px) !important;
@@ -66,53 +59,21 @@ img {
     border-radius: 8px !important;
 }
 
-.s-cart-footer .s-button-primary {
-    background: linear-gradient(135deg, #D4AF37 0%, #F9E4B7 100%) !important;
-    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3) !important;
-    color: #000 !important;
-    font-weight: 700 !important;
-    height: 55px !important;
-    border-radius: 50px !important;
-}
-
-/* --- 4. MOBILE STICKY HEADER (الهيدر الذكي) --- */
-@media (max-width: 768px) {
-    .s-header-container {
-        background: rgba(0, 0, 0, 0.7) !important;
-        backdrop-filter: blur(15px) !important;
-        -webkit-backdrop-filter: blur(15px) !important;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
-        position: sticky !important;
-        top: 0;
-        z-index: 1000 !important;
-    }
-
-    .s-header-menu-button, .s-header-cart-button {
-        color: #D4AF37 !important;
-        background: rgba(255, 255, 255, 0.05) !important;
-        border-radius: 12px !important;
-    }
-}
-
-/* --- 5. GLOBAL ELITE STYLES --- */
+/* --- 4. GLOBAL ELITE STYLES (Typography & Buttons) --- */
 h1, h2, h3, .product-title {
     color: #D4AF37 !important;
     font-weight: 700 !important;
 }
 
+/* الزر الملكي الموحد */
 .s-button-primary {
+    position: relative !important;
+    overflow: hidden !important;
     border-radius: 50px !important;
-    transition: transform 0.3s ease !important;
-}
-
-.s-button-primary:hover {
-    transform: scale(1.05);
-}
-/* تأثير البريق الذهبي للأزرار */
-.s-button-primary {
-    position: relative;
-    overflow: hidden; /* لمنع البريق من الخروج عن حدود الزر */
-    transition: all 0.4s ease-in-out;
+    transition: all 0.4s ease-in-out !important;
+    /* التأكد من وجود الخلفية الذهبية إذا لم تكن مدمجة */
+    background: linear-gradient(135deg, #D4AF37 0%, #F9E4B7 100%) !important;
+    color: #000 !important;
 }
 
 .s-button-primary::after {
@@ -129,17 +90,66 @@ h1, h2, h3, .product-title {
         rgba(255, 255, 255, 0) 100%
     );
     transform: rotate(30deg);
-    animation: eliteShine 4s infinite; /* يتحرك البريق تلقائياً كل 4 ثوانٍ */
+    animation: eliteShine 4s infinite;
+}
+
+.s-button-primary:hover {
+    transform: scale(1.05) !important;
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.4) !important;
 }
 
 @keyframes eliteShine {
     0% { left: -60%; }
-    20% { left: 120%; } /* سرعة المرور */
-    100% { left: 120%; } /* فترة انتظار قبل التكرار */
+    20% { left: 120%; }
+    100% { left: 120%; }
 }
 
-/* تأثير نبض خفيف عند مرور الماوس */
-.s-button-primary:hover {
-    transform: scale(1.03);
-    box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+/* --- 5. CATEGORY & FILTERS (Apple Style) --- */
+#filters-menu {
+    --salla-filters-primary-color: #D4AF37;
+    --salla-filters-bg-color: transparent;
+}
+
+#filters-menu .s-filters-title {
+    color: #ffffff !important;
+    font-weight: 700;
+}
+
+#product-filter { background-image: none !important; }
+
+.elite-grid salla-products-list {
+    display: grid;
+    gap: 30px;
+}
+
+/* بطاقة المنتج الفاخرة */
+.s-product-card-entry {
+    background: rgba(255, 255, 255, 0.02) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-radius: 20px !important;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.s-product-card-entry:hover {
+    transform: translateY(-10px);
+    border-color: rgba(212, 175, 55, 0.3) !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* --- 6. MOBILE OPTIMIZATION --- */
+@media (max-width: 768px) {
+    .s-header-container {
+        background: rgba(0, 0, 0, 0.7) !important;
+        backdrop-filter: blur(15px) !important;
+        -webkit-backdrop-filter: blur(15px) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+        position: sticky !important;
+        top: 0;
+        z-index: 1000 !important;
+    }
+    .s-header-menu-button, .s-header-cart-button {
+        color: #D4AF37 !important;
+        background: rgba(255, 255, 255, 0.05) !important;
+        border-radius: 12px !important;
+    }
 }

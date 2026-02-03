@@ -224,4 +224,13 @@ h1, h2, h3, .product-title {
         width: 30px !important; /* شكل مستطيل فخم عند التفعيل */
         border-radius: 5px !important;
     }
+}:root {
+    --elite-primary: var(--salla-primary-color, #D4AF37); /* التاجر يغير هذا فقط */
 }
+
+/* ثم استبدل كل #D4AF37 بهذا المتغير */
+.elite-gold-text {
+    background: linear-gradient(to right, var(--elite-primary), #FCF6BA, var(--elite-primary));
+    /* الباقي كما هو */
+}
+

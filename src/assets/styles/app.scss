@@ -1,55 +1,9 @@
-/*
- * IMPORTANT NOTE: Theme based on Tailwindcss but for the purpose of simplifing the DOM we use
- * tailwind classes with @apply directive in the SCSS files
-*/
-
 /**
- * SETTINGS
- * Tailwind.............Import tailwind.
- * Fonts................Any font files.
- * Global...............Project-specific, globally available variables.
- * Breakpoints..........Mixins and variables for responsive styles.
- *
- * GENERIC
- * Common...............All commn styles and assistan classes and common style fixes
- * Reset................Reset specific elements to make them easier to style in other contexts.
- * Animations...........Some of animations from anime.css
- * Lazyload.............Lazyload placeholder styles
- * RTL..................Specific styles for RTL.
- * LTR..................Specific styles for LTR.
- *
- * ELEMENTS
- * Forms................Element-level form styling.
- * Buttons..............Specific styles for buttons.
- * Radio................Specific styles for custom radio button.
- * Radio Images.........Specific styles for radio images, used in product options.
- *
- * COMPONENTS
- * Header...............Specific styles for header styles.
- * Footer...............Specific styles for footer styles.
- * Menu.................Specific styles for main menu and mobile menu styles.
- * User Menu............Specific styles for user menu dropdown.
- * User Pages...........Specific styles for user pages like profile, notifications, orders...
- * Home Blocks..........Specific styles for home blocks.
- * Slider...............Specific styles for sliders.
- * Product..............Specific styles for single product page and it's elements.
- * Brands...............Specific styles for brands page.
- * Placeholder..........Specific styles for no content placeholders.
- * Gifting..............Specific styles for gifting system.
- * Loyalty..............Specific styles for loyalty system.
- *
- * UTILITIES
- * Chat Bots............Specific styles for chats bots widget.
- * Swal.................Specific styles for Sweet Alert addon.
- * Safari Fixes.........Specific styles for Safari Browser.
- *
- * EMBEDED ADDONS
- * Lite Youtube Embed...Specific styles for lite-youtube-embed addon.
- * Swiper...............Specific styles for swiper slider addon.
- * MMenu................Specific styles for mmenu addon.
- *
+ * 💎 ELITE THEME - APPLE LUXURY EDITION
+ * This file maintains Salla's core structure with Elite's premium styling.
 */
 
+/* --- 1. CORE STRUCTURE (Salla Framework) --- */
 @import './01-settings/tailwind';
 @import './01-settings/fonts';
 @import './01-settings/global';
@@ -57,54 +11,100 @@
 
 @import './02-generic/reset';
 @import './02-generic/common';
-@import './02-generic/tooltip';
 @import './02-generic/animations';
-@import './02-generic/lazyload';
 @import './02-generic/rtl';
-@import './02-generic/ltr';
-@import './02-generic/mixins';
 
-@import './03-elements/form';
 @import './03-elements/buttons';
-@import './03-elements/radio';
-@import './03-elements/radio-images';
+@import './03-elements/form';
 
 @import './04-components/header';
 @import './04-components/footer';
-@import './04-components/menus';
-@import './04-components/user-menu';
-@import './04-components/user-pages';
 @import './04-components/home-blocks';
-@import './04-components/slider';
 @import './04-components/product';
-@import './04-components/brands';
-@import './04-components/no-content-placeholder';
-@import './04-components/gifting';
-@import './04-components/loyalty';
-@import './04-components/virtooal';
-@import './04-components/landing-page';
-@import './04-components/filters';
-@import './04-components/add-product-toast';
+@import './04-components/slider';
 
-@import './05-utilities/chat-bots';
-@import './05-utilities/swal';
-@import './05-utilities/safari-fixes';
-@import './05-utilities/font-customization';
-
-@import 'lite-youtube-embed/src/lite-yt-embed.css';
-@import 'mmenu-light/dist/mmenu-light.css';
 @import './05-utilities/elite-luxury';
 
-.elite-glass-card {
-    will-change: transform, opacity; // يخبر المتصفح بالاستعداد للتحريك
-    transform: translateZ(0); // تفعيل تسريع الجرافيك (Hardware Acceleration)
-}
-// منع اهتزاز الصفحة أثناء تحميل الخطوط أو الصور
-img {
-    content-visibility: auto; // لا يتم رندر الصور خارج الشاشة إلا عند الحاجة
+/* --- 2. ELITE UX & SMOOTH SCROLLING --- */
+html {
+    scroll-behavior: smooth; /* تحسين السكرول */
+    -webkit-font-smoothing: antialiased; /* تنعيم الخطوط بنمط أبل */
+    background-color: #000000;
 }
 
-.s-slider-container {
-    aspect-ratio: 16 / 9; // حجز مساحة للسلايدر قبل تحميل الصور لضمان ثبات الصفحة
-    background: #0f0f0f;
+/* تحسين الأداء ومنع الاهتزاز */
+.elite-glass-card {
+    will-change: transform, opacity;
+    transform: translateZ(0);
+}
+
+img {
+    content-visibility: auto; /* رندر ذكي للصور */
+}
+
+/* --- 3. APPLE GLASS CART (سلة المشتريات) --- */
+.s-cart-summary, .s-cart-drawer {
+    background: rgba(10, 10, 10, 0.8) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border-left: 1px solid rgba(212, 175, 55, 0.1) !important;
+    color: #ffffff !important;
+    z-index: 1100 !important;
+}
+
+.s-cart-item {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-radius: 15px !important;
+    margin-bottom: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.s-quantity-input {
+    background: #000 !important;
+    border: 1px solid #D4AF37 !important;
+    color: #D4AF37 !important;
+    border-radius: 8px !important;
+}
+
+.s-cart-footer .s-button-primary {
+    background: linear-gradient(135deg, #D4AF37 0%, #F9E4B7 100%) !important;
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3) !important;
+    color: #000 !important;
+    font-weight: 700 !important;
+    height: 55px !important;
+    border-radius: 50px !important;
+}
+
+/* --- 4. MOBILE STICKY HEADER (الهيدر الذكي) --- */
+@media (max-width: 768px) {
+    .s-header-container {
+        background: rgba(0, 0, 0, 0.7) !important;
+        backdrop-filter: blur(15px) !important;
+        -webkit-backdrop-filter: blur(15px) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+        position: sticky !important;
+        top: 0;
+        z-index: 1000 !important;
+    }
+
+    .s-header-menu-button, .s-header-cart-button {
+        color: #D4AF37 !important;
+        background: rgba(255, 255, 255, 0.05) !important;
+        border-radius: 12px !important;
+    }
+}
+
+/* --- 5. GLOBAL ELITE STYLES --- */
+h1, h2, h3, .product-title {
+    color: #D4AF37 !important;
+    font-weight: 700 !important;
+}
+
+.s-button-primary {
+    border-radius: 50px !important;
+    transition: transform 0.3s ease !important;
+}
+
+.s-button-primary:hover {
+    transform: scale(1.05);
 }

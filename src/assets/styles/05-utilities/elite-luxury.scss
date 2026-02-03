@@ -156,3 +156,18 @@ body.footer_is_dark {
     -webkit-tap-highlight-color: transparent; // إزالة اللون الرمادي عند النقر في الجوال
     scroll-behavior: smooth;
 }
+/* تأثير التوهج خلف البطاقة عند التمرير */
+.elite-product-card:hover {
+    filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.15));
+}
+
+/* بطاقة المنتج الزجاجية */
+.elite-product-card .rounded-2xl {
+    background: linear-gradient(145deg, rgba(20, 20, 20, 0.9), rgba(5, 5, 5, 0.9));
+    backdrop-filter: blur(10px);
+}
+
+/* تنسيق السعر */
+.elite-product-card .text-xl {
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+}

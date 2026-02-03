@@ -1,9 +1,9 @@
 {
     "name": {
-        "ar": "إيليت ثيم",
-        "en": "Elite Theme"
+        "ar": "elite theme",
+        "en": "elite theme"
     },
-    "repository": "https://github.com/helloelite048-del/theme-elite.git",
+    "repository": "https://github.com/helloelite048-del/elite-theme",
     "author_email": "helloelite048@gmail.com",
     "colors": {
         "primary": "#D4AF37",
@@ -71,33 +71,33 @@
     "components": [
         {
             "key": "elite-luxury-hero",
-            "title": { 
-                "ar": "قسم إيليت التعريفي الفخم", 
-                "en": "Elite Luxury Hero" 
+            "title": {
+                "ar": "قسم إيليت التعريفي الفخم",
+                "en": "Elite Luxury Hero"
             },
             "icon": "sicon-star",
             "path": "home.elite-hero",
             "fields": [
-                { 
-                    "id": "title", 
-                    "type": "string", 
-                    "label": "العنوان", 
-                    "format": "text", 
-                    "value": "نحن لا نبيع مجرد منتجات، نحن نبتكر تجربة إيليت تليق بك." 
+                {
+                    "id": "title",
+                    "type": "string",
+                    "label": "العنوان",
+                    "format": "text",
+                    "value": "نحن لا نبيع مجرد منتجات، نحن نبتكر تجربة إيليت تليق بك."
                 },
-                { 
-                    "id": "description", 
-                    "type": "string", 
-                    "label": "الوصف", 
-                    "format": "textarea", 
-                    "value": "في متجرنا، نؤمن أن التسوق ليس مجرد عملية شراء، بل هو رحلة تبحث فيها عن التميز." 
+                {
+                    "id": "description",
+                    "type": "string",
+                    "label": "الوصف",
+                    "format": "textarea",
+                    "value": "في متجرنا، نؤمن أن التسوق ليس مجرد عملية شراء، بل هو رحلة تبحث فيها عن التميز."
                 }
             ]
         }
     ],
-    "support_url": "https://salla.com/",
+    "support_url": null,
     "description": {
-        "ar": "ثيم إيليت الفاخر: تجربة تسوق ملكية باللون الأسود والذهبي بنمط أبل.",
-        "en": "Elite Luxury Theme: A royal shopping experience in Black & Gold, Apple style."
+        "ar": null,
+        "en": null
     }
 }

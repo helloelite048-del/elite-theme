@@ -1,79 +1,70 @@
-{#
-| Variable         | Type    | Description                     |
-|------------------|---------|---------------------------------|
-| cart             | object  |                                 |
-| cart.items_count | int     |                                 |
-| cart.total       | string  | Formatted total ex: "١٠٠ ر.س"   |
-#}
-{% set important_links = theme.settings.get('important_links') %}
-<header class="store-header">
-  {# Top Nav #}
-  <div class="top-navbar">
-    <div class="container flex justify-between">
-      <div class="flex-1 flex items-center gap-2">
-          {# Footer Menu #}
-          {% if important_links %}
-            <salla-menu source="footer" topnav></salla-menu>
+<header class="store-header fixed w-full top-0 z-[1000] transition-all duration-500" id="main-header">
+  {# Top Nav - شريط علوي بسيط وشفاف #}
+  <div class="top-navbar bg-black/40 backdrop-blur-md border-b border-white/5 py-2 hidden md:block">
+    <div class="container flex justify-between items-center text-[11px] text-gray-400 uppercase tracking-widest">
+      <div class="flex items-center gap-6">
+          {# التبديل بين اللغات والعملات بنمط نظيف #}
+          {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
+              <button type="button" onclick="salla.event.dispatch('localization::open')" class="hover:text-[#D4AF37] transition-colors">
+                  {{ user.language.name }} <span class="mx-1 text-white/20">|</span> {{ currency.symbol }}
+              </button>
+              <salla-localization-modal></salla-localization-modal>
           {% endif %}
 
-          {# Language & Currency Component #}
-          <div class="header-buttons">
-              {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
-                  <button type="button" onclick="salla.event.dispatch('localization::open')" class="btn--rounded-gray basis-0">
-                      <span>{{ user.language.name }}</span>
-                      <span class="mx-1.5">|</span> <span>{{ currency.symbol }}</span>
-                  </button>
-                  <salla-localization-modal></salla-localization-modal>
-              {% endif %}
-          </div>
-
-          {# Scopes | Branches #}
+          {# الفروع #}
           {% if store.scope %}
-              <button class="btn--rounded-gray"
-                      onclick="salla.event.dispatch('scopes::open', {'mode': 'default'})">
-                  <i class="sicon-location rtl:ml-1 ltr:mr-1"></i> {{ store.scope.name }}
+              <button onclick="salla.event.dispatch('scopes::open', {'mode': 'default'})" class="hover:text-[#D4AF37]">
+                  <i class="sicon-location"></i> {{ store.scope.name }}
               </button>
           {% endif %}
-
-          {# Search bar #}
-          <div class="header-search flex-1">
-            <salla-search inline oval height="36"></salla-search>
-          </div>
       </div>
-
-      <salla-contacts is-header></salla-contacts>
+      
+      <salla-contacts is-header class="elite-contacts-header"></salla-contacts>
     </div>
   </div>
 
-  {# Main Nav #}
-  <div id="mainnav" class="main-nav-container shadow-default bg-white flex items-center">
-      <div class="inner bg-inherit w-full">
+  {# Main Nav - الهيدر الزجاجي الرئيسي #}
+  <div id="mainnav" class="main-nav-container bg-black/60 backdrop-blur-xl border-b border-white/5 flex items-center h-20">
+      <div class="inner w-full">
           <div class="container">
-              <div class="flex items-stretch justify-between relative">
-                  <div class="flex items-center">
-                      <a class="lg:hidden mburger mburger--collapse leading-none rtl:ml-4 ltr:mr-4" href="#mobile-menu" aria-label="Open-menu">
-                        <i class="sicon-menu text-primary text-2xl"></i>
+              <div class="flex items-center justify-between relative">
+                  {# الجهة اليمنى: اللوجو والقائمة #}
+                  <div class="flex items-center gap-12">
+                      <a class="lg:hidden mburger text-[#D4AF37]" href="#mobile-menu">
+                        <i class="sicon-menu text-2xl"></i>
                       </a>
-                      <a class="navbar-brand" href="{{ store.url }}">
-                          <img fetchpriority="high" width="100%" height="100%" loading="eager" src="{{ store.logo|cdn(175) }}" alt="{{ store.name }} logo">
-                          {% if is_page('index') %}
-                            <h1 class="sr-only">{{ store.name }}</h1>
-                          {% else %}
-                            <h2 class="sr-only">{{ store.name }}</h2>
-                          {% endif %}
+                      
+                      <a class="navbar-brand w-32 md:w-40" href="{{ store.url }}">
+                          <img fetchpriority="high" src="{{ store.logo }}" alt="{{ store.name }}" class="filter brightness-110">
                       </a>
-                      <custom-main-menu></custom-main-menu>
+
+                      {# القائمة مدمجة بشكل نظيف #}
+                      <div class="hidden lg:block">
+                        <custom-main-menu class="elite-menu-main"></custom-main-menu>
+                      </div>
                   </div>
-                  <div class="flex items-center justify-end my-2.5">
+
+                  {# الجهة اليسرى: البحث، الحساب، السلة #}
+                  <div class="flex items-center gap-4">
+                      {# البحث الزجاجي #}
+                      <div class="header-search-icon hidden md:block">
+                         <salla-search oval height="40" class="elite-search-bar"></salla-search>
+                      </div>
+
+                      {# الحساب #}
                       {% if user.type=='user' %}
                         <salla-user-menu avatar-only show-header></salla-user-menu>
                       {% else %}
-                          <button class="header-btn" aria-label="user-icon" onclick="salla.event.dispatch('login::open')">
-                            <i class="header-btn__icon sicon-user-circle"></i>
+                          <button class="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10 text-white hover:text-[#D4AF37] hover:border-[#D4AF37] transition-all" onclick="salla.event.dispatch('login::open')">
+                            <i class="sicon-user-circle text-xl"></i>
                           </button>
                       {% endif %}
-                      <salla-cart-summary class="ml-4 rtl:ml-[unset] rtl:mr-4">
-                        <i slot="icon" class="header-btn__icon icon sicon-shopping-bag"></i>
+
+                      {# السلة الملكية #}
+                      <salla-cart-summary class="elite-cart-wrapper">
+                        <div slot="icon" class="relative w-10 h-10 flex items-center justify-center rounded-full bg-[#D4AF37] text-black shadow-[0_0_15px_rgba(212,175,55,0.3)] hover:scale-105 transition-transform">
+                             <i class="sicon-shopping-bag text-xl"></i>
+                        </div>
                       </salla-cart-summary>
                   </div>
               </div>
@@ -81,3 +72,42 @@
       </div>
   </div>
 </header>
+
+<style>
+    /* تنسيق القائمة الرئيسية لتكون بالذهبي عند التمرير */
+    .elite-menu-main a {
+        color: #9ca3af !important;
+        font-size: 0.85rem !important;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+    }
+    .elite-menu-main a:hover {
+        color: #D4AF37 !important;
+    }
+
+    /* تعديل شريط البحث */
+    .elite-search-bar input {
+        background: rgba(255,255,255,0.05) !important;
+        border: 1px solid rgba(255,255,255,0.1) !important;
+        color: white !important;
+    }
+
+    /* تأثير الهيدر عند التمرير */
+    .header-scrolled {
+        background: rgba(0, 0, 0, 0.9) !important;
+        height: 70px !important;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+</style>
+
+<script>
+    // تغيير شكل الهيدر عند التمرير لأسفل
+    window.addEventListener('scroll', function() {
+        const header = document.getElementById('mainnav');
+        if (window.scrollY > 50) {
+            header.classList.add('header-scrolled');
+        } else {
+            header.classList.remove('header-scrolled');
+        }
+    });
+</script>

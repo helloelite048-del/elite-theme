@@ -80,361 +80,182 @@
 | product.is_giftable                    | bool                        |                                                                        |
 | product.add_to_cart_label              | string                      |                                                                        |
 | product.currency                       | string                      |                                                                        |
-#}
-{% extends "layouts.master" %}
+#} 
+
+    
+              {% extends "layouts.master" %}
 {% block content %}
-    <div class="container">
-        {# add breadcumbs container in pages to make a space in case breadcrumbs is off #}
-        <nav class="breadcrumbs w-full py-5">
+    <div class="container mx-auto py-5 px-4 md:pt-28">
+        {# Breadcrumbs بنمط شفاف ونظيف #}
+        <nav class="breadcrumbs w-full py-5 opacity-50 hover:opacity-100 transition-all duration-500">
             <salla-breadcrumb></salla-breadcrumb>
         </nav>
-        <div class="flex flex-col items-start md:flex-row" id="product-{{ product.id }}">
-            <div class="sidebar md:sticky top-24 w-full md:!w-2/4 rtl:ml-8 ltr:mr-8 pb-8 md:pb-16 overflow-hidden shrink-0">
-                {% set has_many_images = product.images|length > 1 %}
-                <salla-slider
-                        id="details-slider-{{ product.id }}"
-                        class="details-slider rounded-md image-slider"
-                        type="thumbs"
-                        loop="false"
-                        auto-height
-                        listen-to-thumbnails-option
-                        show-thumbs-controls="false">
+
+        <div class="flex flex-col lg:flex-row gap-12 items-start" id="product-{{ product.id }}">
+            
+            {# --- القسم الأيمن: معرض الصور الفخم --- #}
+            <div class="sidebar md:sticky top-32 w-full lg:w-1/2 overflow-hidden shrink-0">
+                <div class="relative rounded-[30px] overflow-hidden border border-white/5 shadow-2xl bg-[#0a0a0a]">
+                    
+                    {# وسام الترويج الملكي #}
                     {% if product.promotion_title %}
-                        <div class="promotion-title">{{ product.promotion_title }}</div>
-                    {% endif %}
-
-                    <salla-button
-                            class="btn--wishlist animated sws"
-                            data-id="{{ product.id }}"
-                            onclick="salla.wishlist.toggle('{{ product.id }}')"
-                            shape="icon"
-                            fill="outline"
-                            color="light">
-                        <i class="sicon-heart"></i>
-                    </salla-button>
-
-                    {# Calories Badge #}
-                    {% if product.calories %}
-                        <div class="absolute z-[2] top-4 rtl:left-4 ltr:right-4 bg-white shadow-sm flex flex-col justify-center items-center rounded-full w-20 h-20 md:w-24 md:h-24">
-                            <span class="text-red-500 text-xl leading-none font-bold">{{ product.calories }}</span>
-                            <span class="text-xs text-gray-500">{{ trans('pages.products.calories') }}</span>
+                        <div class="absolute top-6 right-6 z-10 bg-[#D4AF37] text-black text-[10px] font-black px-4 py-1.5 rounded-full uppercase tracking-tighter shadow-lg">
+                            {{ product.promotion_title }}
                         </div>
                     {% endif %}
 
-                    <div slot="items">
-                        {% for image in product.images %}
-                            {% if image.three_d_image_url %}
-                                <model-viewer style="min-height: 500px;" class="swiper-slide model-entry w-full h-full"
-                                    loading="eager" camera-controls
-                                    touch-action="pan-y" auto-rotate
-                                    poster="{{ image.url }}"
-                                    src="{{ image.three_d_image_url }}"
-                                    shadow-intensity="1" alt="{{ image.alt }}">
-                                </model-viewer>
-                            {% else %}
-                                <a data-fslightbox="product_{{ product.id }}"
-                                   data-img-id="{{ image.id }}"
-                                   data-slid-index="{{ loop.index-1 }}"{% if image.video_url %} data-video-src="{{ image.video_url }}"{% endif %}
-                                   data-caption="{{ image.alt }}"
-                                   data-infinite="false"
-                                   data-type="{{ image.video_url?'youtube':'image' }}"
-                                   href="{{ (image.video_url is iterable ? image.video_url|first : image.video_url)|default(image.url) }}"
-                                   aria-label="{{ product.name }}"
-                                   class="swiper-slide magnify-wrapper homeslider__slide {{ image.video_url?'video-entry':'' }}">
-                                    {% if loop.first %}
-                                        <img id="{{image.id}}" fetchpriority="high" loading="eager" src="{{ image.url }}"
-                                             alt="{{ image.alt }}"
-                                             class="h-full object-{{ theme.settings.get('slider_background_size') }} w-full {{ image.three_d_image_url ? 'model-poster' : '' }}">
-                                    {% else %}
-                                        <img id="{{image.id}}" src="{{ 'images/s-empty.png' | cdn }}" data-src="{{ image.url }}"
-                                             alt="{{ image.alt }}"
-                                             class="lazy h-full object-{{ theme.settings.get('slider_background_size') }} w-full {{ image.three_d_image_url ? 'model-poster' : '' }}">
-                                    {% endif %}
-                                </a>
-                            {% endif %}
-                        {% endfor %}
-                    </div>
+                    {# السعرات الحرارية بنمط زجاجي #}
+                    {% if product.calories %}
+                        <div class="absolute z-[2] top-6 left-6 bg-white/10 backdrop-blur-md border border-white/10 flex flex-col justify-center items-center rounded-full w-20 h-20 shadow-xl">
+                            <span class="text-[#D4AF37] text-xl leading-none font-bold">{{ product.calories }}</span>
+                            <span class="text-[9px] text-gray-400 uppercase tracking-widest">CAL</span>
+                        </div>
+                    {% endif %}
 
-                    {% if has_many_images %}
-                        <div slot="thumbs">
+                    <salla-slider
+                            id="details-slider-{{ product.id }}"
+                            class="details-slider image-slider"
+                            type="thumbs"
+                            loop="false"
+                            auto-height
+                            listen-to-thumbnails-option
+                            show-thumbs-controls="false">
+                        
+                        <div slot="items">
                             {% for image in product.images %}
-                                <div class="slide--one-fourth {{ image.video_url?'video-entry':'' }} {{ image.three_d_image_url?'model-entry':'' }}" data-caption="{{ image.alt }}">
-                                    {% if loop.index < 5 %}
-                                        <img src="{{ image.url }}"
-                                             loading="eager"
-                                             class="object-cover w-full h-full bg-gray-100 rounded-md overflow-hidden"
-                                             title="{{ image.alt }}"
-                                             alt="{{ image.alt }}"/>
-                                    {% else %}
-                                        <img data-src="{{ image.url }}" src="{{ 'images/s-empty.png' | cdn }}"
-                                             class="object-cover w-full h-full lazy bg-gray-100 rounded-md overflow-hidden"
-                                             title="{{ image.alt }}"
-                                             alt="{{ image.alt }}"/>
-                                    {% endif %}
-                                </div>
+                                {% if image.three_d_image_url %}
+                                    <model-viewer style="min-height: 500px;" class="swiper-slide model-entry w-full h-full"
+                                        loading="eager" camera-controls touch-action="pan-y" auto-rotate
+                                        poster="{{ image.url }}" src="{{ image.three_d_image_url }}"
+                                        shadow-intensity="1" alt="{{ image.alt }}">
+                                    </model-viewer>
+                                {% else %}
+                                    <a data-fslightbox="product_{{ product.id }}"
+                                       href="{{ (image.video_url is iterable ? image.video_url|first : image.video_url)|default(image.url) }}"
+                                       class="swiper-slide homeslider__slide">
+                                        <img src="{{ image.url }}" alt="{{ image.alt }}" class="h-full object-cover w-full">
+                                    </a>
+                                {% endif %}
                             {% endfor %}
                         </div>
-                    {% endif %}
-                </salla-slider>
+
+                        {% if product.images|length > 1 %}
+                            <div slot="thumbs" class="mt-4">
+                                {% for image in product.images %}
+                                    <div class="rounded-xl overflow-hidden border border-white/5 opacity-50 hover:opacity-100 transition-opacity">
+                                        <img src="{{ image.url }}" class="object-cover w-full h-full" alt="{{ image.alt }}"/>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </salla-slider>
+                </div>
             </div>
 
-            <div class="main-content md:sticky md:overflow-hidden top-24 w-full md:w-2/4 md:pb-16">
-
-                {% hook 'product:single.description.start' %}
-
-                {% if product.brand.name %}
-                    <div class="product-brand mb-5 w-12">
-                        <a class="brand-logo" href="{{ product.brand.url }}" title="{{ product.brand.name }}">
-                            <img width="100%" height="100%" class="max-h-full object-contain"
-                                 src="{{ product.brand.logo }}"
-                                 title="{{ product.brand.name }}"
-                                 alt="{{ product.brand.name }}">
-                        </a>
-                    </div>
-                {% endif %}
-
-                <h1 class="text-xl md:text-2xl leading-10 font-bold mb-6 text-gray-800">{{ product.name }}</h1>
-
-                {% if product.subtitle %}
-                    <h2 class="product-entry__sub-title text-sm text-gray-500 leading-6 mb-2.5">
-                        {{ product.subtitle }}
-                    </h2>
-                {% endif %}
-
-                {% if product.rating %}
-                    <salla-rating-stars value="{{ product.rating.stars }}"
-                                        reviews="{{ product.rating.count }}"></salla-rating-stars>
-                {% endif %}
-
-                {% if product.is_taxable %}
-                    <small class="color-grey">{{ trans('pages.products.tax_included') }}</small>
-                {% endif %}
-                {# Price #}
-                <div class="flex whitespace-nowrap gap-4 items-center">
-                  <div class="{{ product.is_on_sale ? '' : 'hidden' }} space-x-2 rtl:space-x-reverse whitespace-nowrap">
-                      <p class="text-red-800 font-bold text-xl inline-block">{{product.sale_price|money}}</p>
-                      <span class="text-gray-500 line-through">{{product.regular_price|money}}</span>
-                  </div>
-                  <div class="gap-4 {{ product.is_on_sale ? 'hidden' : 'flex' }}">
-                      {% if product.starting_price %} 
-                          <span class="">{{ trans('pages.products.starting_price') }}</span>
-                      {% endif %} 
-                          <p class=" font-bold text-xl inline-block"> {{product.starting_price ? product.starting_price|money : product.price|money }}</p>
-                  </div>
-                </div>
-
-                <div class="product__description p-2 px-5 sm:p-1 leading-7 mb-3">
-                    {% set product_desc = product.description|replace({"&nbsp;":"\n"}) %}
-                    {% if product.has_read_more %}
-                        <article class="article article--main relative leading-8 overflow-hidden transition-all max-h-0 duration-300 py-4"
-                            id="more-content" style="max-height:5.25rem">
-                            {{ product_desc|raw }}
-                        </article>
-
-                        {# Read More Button #}
-                        <a id="btn-show-more" class="link--primary inline-block mt-2 cursor-pointer">
-                            {{ trans('pages.products.read_more') }}
-                        </a>
-                    {% else %}
-                        <article class="article--main pb-1">
-                            {{ product_desc|raw }}
-                        </article>
+            {# --- القسم الأيسر: تفاصيل المنتج والطلب --- #}
+            <div class="flex-1 w-full space-y-8 rtl:lg:mr-8 ltr:lg:ml-8 text-right">
+                
+                <div class="product-info-header space-y-4">
+                    {% if product.brand.name %}
+                        <div class="product-brand mb-4">
+                            <a href="{{ product.brand.url }}" title="{{ product.brand.name }}">
+                                <img class="max-h-10 object-contain filter brightness-110" src="{{ product.brand.logo }}" alt="{{ product.brand.name }}">
+                            </a>
+                        </div>
                     {% endif %}
-                </div>
 
-                {% if product.tags|length and theme.settings.get('show_tags', true) %}
-                    <div class="mb-3">
-                        {% for tag in product.tags %}
-                            <a href="{{ tag.url }}"
-                               class="rtl:ml-2 ltr:mr-2 inline-flex  text-gray-500 hover:text-primary underline text-sm mb-1">{{ tag.name }}
-                                ,</a>
-                        {% endfor %}
-                    </div>
-                {% endif %}
+                    <h1 class="text-3xl md:text-5xl font-bold text-white leading-tight tracking-tight">{{ product.name }}</h1>
 
-                <div class="flex rtl:space-x-reverse space-x-3">
-                    <salla-social-share class="inline-flex mb-5" aria-label="social share"></salla-social-share>
+                    {% if product.subtitle %}
+                        <h2 class="text-lg text-gray-400 font-light leading-relaxed">{{ product.subtitle }}</h2>
+                    {% endif %}
 
-                    <salla-button
-                            class="btn--wishlist animated hidden sm:inline-flex"
-                            data-id="{{ product.id }}"
-                            onclick="salla.wishlist.toggle('{{ product.id }}')"
-                            shape="icon"
-                            fill="outline"
-                            color="light"
-							aria-label="add to wishlist">
-                        <i class="sicon-heart"></i>
-                    </salla-button>
-                </div>
-
-                {% if product.sold_quantity or product.can_show_remained_quantity %}
-                    <div class="bg-white py-2.5 mb-5 rounded-md inline-flex text-sm">
-                        {% if product.sold_quantity %}
-                            <div class="px-4 !text-red-800">
-                                <i class="sicon-fire rtl:ml-1.5 ltr:mr-1.5"></i> {{ trans('pages.products.sold') }}
-                                <span>{{ pluralize('pages.products.sold_times', product.sold_quantity)|raw }}</span>
-                            </div>
+                    <div class="flex items-center gap-4">
+                        {% if product.rating %}
+                            <salla-rating-stars value="{{ product.rating.stars }}" reviews="{{ product.rating.count }}"></salla-rating-stars>
                         {% endif %}
-                        {% if product.can_show_remained_quantity %}
-                            <div class="px-4 rtl:even:border-r ltr:even:border-l even:border-gray-200">
-                                <i class="!text-red-800 sicon-box-bankers rtl:ml-1.5 ltr:mr-1.5"></i>
-                                {{ trans('pages.products.remained') }}
-                                <span>{{ product.quantity }}</span>
-                            </div>
+                        {% if product.is_taxable %}
+                            <span class="text-[10px] text-gray-500 uppercase tracking-widest">{{ trans('pages.products.tax_included') }}</span>
                         {% endif %}
                     </div>
-                {% endif %}
-                {% if product.sku %}
-                    <div class="mb-4 flex justify-between sm:grid sm:grid-cols-3 bg-white rounded-md px-4 py-2">
-                        <div class="flex items-center">
-                            <i class="sicon-barcode mx-1"></i>
-                            {{ trans('pages.products.sku') }}
-                        </div>
-                        <div class="text-unicode">{{ product.sku }}</div>
+                </div>
+
+                {# السعر بتصميم Elite #}
+                <div class="price-box bg-white/[0.02] border border-white/5 p-6 rounded-[25px] inline-flex flex-col gap-2">
+                    <div class="flex items-center gap-4">
+                        <span class="text-4xl font-black text-[#D4AF37] tracking-tighter">
+                            {{ product.is_on_sale ? product.sale_price|money : (product.starting_price ? product.starting_price|money : product.price|money) }}
+                        </span>
+                        {% if product.is_on_sale %}
+                            <span class="text-xl text-gray-500 line-through decoration-[#D4AF37]/40">{{ product.regular_price|money }}</span>
+                        {% endif %}
                     </div>
-                {% endif %}
-                {% hook 'product:single.description' %}
+                </div>
 
-                {# Installment Methods #}
-                <salla-installment price="{{ product.price }}"></salla-installment>
-                {% if product.has_metadata %}
-                <salla-metadata></salla-metadata>
-                {% endif %}
+                {# الوصف #}
+                <div class="product__description text-gray-400 leading-relaxed font-light border-r-2 border-[#D4AF37]/20 pr-4">
+                    {{ product.description|raw }}
+                </div>
 
-                {% if product.show_availability %}
-                    <section class="bg-white p-5 rounded-md mb-5 last:mb-0">
-                        <div class="center-between">
-                            <label class="flex items-center text-base">
-                                <span class="sicon-location rtl:ml-1 ltr:mr-1"></span>
-                                <span class="inline-block">{{ trans('pages.products.availability') }}</span>
-                            </label>
-                            <div class="mt-1 sm:mt-0 sm:col-span-2 text-end">
-                                <div class="flex rtl:space-x-reverse space-x-3">
-                                    <a href="#!"
-                                       onclick="salla.event.dispatch('scopes::open', {mode: 'availability', product_id: '{{ product.id }}' })"
-                                       class="group text-primary flex items-center justify-center">
-                                        <span>{{ trans('pages.products.select_branch') }}</span>
-                                        <span class="sicon-keyboard_arrow_left mr-2 transition-all group-hover:-translate-x-1"></span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                {% endif %}
-
-
-				{# Digital Files Settings #}
-				{% if product.digital_files_settings %}
-					<digital-files-settings settings='{{ product.digital_files_settings|json_encode }}'></digital-files-settings>
-				{% endif %}
-				{# End Digital Files Settings #}
-
-                <form class="form product-form" enctype="multipart/form-data" method="post"
-                      onsubmit="return salla.form.onSubmit('cart.addItem', event)" >
+                {# خيارات المنتج في بطاقة زجاجية #}
+                <form class="form product-form space-y-6" enctype="multipart/form-data" method="post" onsubmit="return salla.form.onSubmit('cart.addItem', event)">
                     <input type="hidden" name="id" value="{{ product.id }}">
+                    
+                    <div class="elite-options-wrapper bg-white/[0.03] border border-white/10 backdrop-blur-xl rounded-[30px] p-8 shadow-2xl">
+                        {% include 'pages.partials.product.options' %}
+                    </div>
 
+                    {# التقسيط وخدمات الدفع #}
+                    <div class="bg-black/40 rounded-2xl p-4 border border-white/5">
+                        <salla-installment price="{{ product.price }}"></salla-installment>
+                    </div>
 
-                    {% hook 'product:single.form.start' %}
-
-                    {% include 'pages.partials.product.options' %}
-
-                    {% hook 'product:single.form.end' %}
-
-                    <section class="flex bg-white p-5 sm:pb-0 rounded-md rounded-b-none">
-                        <div class="center-between w-full">
-                            <label class="form-label">
-                                <b class="block">
-                                    {{ trans('pages.products.price') }}
-                                </b>
-                            </label>
-
-                            <div class="flex whitespace-nowrap price-wrapper gap-4 items-center">
-                              <div class="{{ product.is_on_sale ? '' : 'hidden' }} price_is_on_sale space-x-2 rtl:space-x-reverse whitespace-nowrap">
-                                <h2 class="total-price text-red-800 font-bold text-xl inline-block">{{product.sale_price|money}}</h2>
-                                <span class="before-price text-gray-500 line-through">{{product.regular_price|money}}</span>
-                              </div>
-                              <div class="starting-or-normal-price gap-4 {{ product.is_on_sale ? 'hidden' : 'flex' }}">
-                                {% if product.starting_price %} 
-                                  <span class="starting-price-title">{{ trans('pages.products.starting_price') }}</span>
-                                {% endif %} 
-                                <h2 class="total-price font-bold text-xl inline-block"> {{product.starting_price ? product.starting_price|money : product.price|money }}</h2>
-                              </div>
-                            </div>
-
-                            <div class="out-of-stock min-h-7 leading-7 hidden text-base text-red-600 !opacity-50 font-bold">{{ trans('pages.products.out_of_stock')}}</div>
-                        </div>
-                    </section>
-                    {# Pre-order Campaign #}
-                    {% if product.has_preorder_campaign %}
-                        <section class="mt-5 p-5">
-                            <salla-count-down pre-order='{{ product.preorder|json_encode}}' boxed labeled></salla-count-down>
-                        </section>
-                    {% endif %}
-
-                    <section class="sticky-product-bar bg-white p-5 rounded-md rounded-b-none">
-                        {# Quantity #}
-                        {% if product.is_hidden_quantity or product.type == 'booking' %}
-                            <input type="hidden" value="1" name="quantity" aria-label="Quantity"/>
-                        {% else %}
-                            <div class="sticky-product-bar__quantity center-between mb-5">
-                                <label class="form-label font-bold">
-                                    {{ trans('pages.products.quantity') }}
-                                </label>
-                                <salla-quantity-input max="{{ product.max_quantity }}" value="1" name="quantity" aria-label="Quantity"
-                                  class="border-gray-200 flex justify-end"></salla-quantity-input>
+                    {# شريط التحكم بالكمية والطلب #}
+                    <div class="flex flex-col sm:flex-row gap-4 pt-6">
+                        {% if not product.is_hidden_quantity %}
+                            <div class="w-full sm:w-32">
+                                <salla-quantity-input max="{{ product.max_quantity }}" value="1" name="quantity" class="h-[60px] rounded-2xl border-white/10"></salla-quantity-input>
                             </div>
                         {% endif %}
-                        {# Add to cart #}
-                        <salla-add-product-button
-                                {{product.can_quick_buy ? 'quick-buy' : ''}}
-                                {{theme.settings.get('sticky_add_to_cart') ? ' support-sticky-bar' : ''}}
-                                {{product.is_require_shipping ? 'required-shipping' : ''}}
-                                {{product.has_preorder_campaign ? 'has-pre-order' : ''}}
-                                amount="{{ product.base_currency_price }}"
-                                class="mt-5 w-full sticky-product-bar__btn"
-                                product-status="{{ product.status }}"
-                                product-type="{{ product.type }}"
-                                product-id="{{ product.id }}"
-                                loader-position="end"
-                                type="submit"
-                                width="wide"
-                                {# Notify availability props#}
-                                {% if product.notify_availability %}
-                                    {{ product.notify_availability.subscribed ? 'is-subscribed' : '' }}
-                                    channels="{{ product.notify_availability.channels|join(',') }}"
-                                    subscribed-options="{{ product.notify_availability.subscribed_options|json_encode }}"
-                                    {{ product.notify_availability.options ? 'notify-options-availability' : '' }}
-                                {% endif %}>
-
-                            {{ product.add_to_cart_label }}
-                        </salla-add-product-button>
-                    </section>
-                    {% if product.is_giftable %}
-                        <salla-gifting class="mt-5" widget-subtitle="{{ gifting_intro }}" product-id="{{ product.id }}" {{ product.is_require_shipping ? 'physical-products' : ''  }}></salla-gifting>
-                    {% endif %}
+                        
+                        <div class="flex-1">
+                            {# زر الإضافة الذي يلمع بالذهبي #}
+                            <salla-add-product-button
+                                    {{product.can_quick_buy ? 'quick-buy' : ''}}
+                                    amount="{{ product.base_currency_price }}"
+                                    class="s-button-primary w-full h-[60px] text-lg font-bold rounded-2xl shadow-xl"
+                                    product-status="{{ product.status }}"
+                                    product-type="{{ product.type }}"
+                                    product-id="{{ product.id }}">
+                                {{ product.add_to_cart_label }}
+                            </salla-add-product-button>
+                        </div>
+                    </div>
                 </form>
 
-                {% hook 'product:single.description.end' %}
-                <salla-quick-order class="mt-5 md:-mb-2 block"></salla-quick-order>
+                {# روابط الثقة والمشاركة #}
+                <div class="flex flex-wrap gap-8 pt-8 border-t border-white/5 items-center justify-between">
+                    <salla-social-share class="opacity-60 hover:opacity-100 transition-opacity"></salla-social-share>
+                    
+                    {% if product.sku %}
+                        <div class="text-[10px] text-gray-600 tracking-widest uppercase">SKU: {{ product.sku }}</div>
+                    {% endif %}
+                </div>
             </div>
         </div>
-        <salla-offer></salla-offer>
-    </div>
 
-    {# Comments Area #}
-    {% if store.settings.rating.show_on_product %}
-        <salla-comments item-id="{{product.id}}" type="product"></salla-comments>
-    {% endif %}
+        {# المنتجات المشابهة #}
+        <div class="container mt-20 pt-20 border-t border-white/5">
+            <salla-products-slider source="related" source-value="{{product.id}}" block-title="{{trans('pages.products.similar_products')}}"></salla-products-slider>
+        </div>
+
+        {# التعليقات #}
+        {% if store.settings.rating.show_on_product %}
+            <div class="mt-20">
+                <salla-comments item-id="{{product.id}}" type="product"></salla-comments>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}
+                               
     
-    {# Similar Products Area #}
-    <div class="container">
-        <salla-products-slider source="related" source-value="{{product.id}}" block-title="{{trans('pages.products.similar_products')}}" display-all-url></salla-products-slider>
-    </div>
-{% endblock %}
-
-{% block scripts %}
-    <script defer src="{{ 'product.js' | asset }}"></script>
-    {% if product.has_3d_image %}
-        <script type="module" defer src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
-    {% endif %}
-{% endblock %}

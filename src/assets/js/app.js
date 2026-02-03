@@ -1,4 +1,4 @@
-import MobileMenu from 'mmenu-light';
+9import MobileMenu from 'mmenu-light';
 import Swal from 'sweetalert2';
 import Anime from './partials/anime';
 import initTootTip from './partials/tooltip';
@@ -302,3 +302,16 @@ isElementLoaded(selector){
 }
 
 salla.onReady(() => (new App).loadTheApp());
+window.addEventListener('scroll', function() {
+    const header = document.getElementById('site-header');
+    if (window.scrollY > 50) {
+        header.style.background = 'rgba(0, 0, 0, 0.8)';
+        header.style.backdropFilter = 'blur(20px)';
+        header.style.borderBottom = '1px solid rgba(212, 175, 55, 0.1)';
+    } else {
+        header.style.background = 'transparent';
+        header.style.backdropFilter = 'none';
+        header.style.borderBottom = 'none';
+    }
+});
+

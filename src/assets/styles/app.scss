@@ -1,4 +1,4 @@
-/**
+h/**
  * 💎 ELITE THEME - APPLE LUXURY EDITION
  * Optimized & Organized for Salla Twilight
 */
@@ -202,4 +202,26 @@ h1, h2, h3, .product-title {
     font-weight: 900 !important;
     color: #D4AF37 !important; /* النص الكبير ذهبي */
     text-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+.elite-hero-section {
+    /* جعل السلايدر يتناسب مع نمط أبل */
+    salla-slider {
+        --salla-primary-color: #D4AF37;
+        box-shadow: 0 50px 100px -20px rgba(0, 0, 0, 0.5);
+    }
+
+    /* تحسين التنقل (Bullets) بين الصور */
+    .swiper-pagination-bullet {
+        background: rgba(212, 175, 55, 0.2) !important;
+        opacity: 1 !important;
+        width: 12px;
+        height: 12px;
+        transition: all 0.3s;
+    }
+
+    .swiper-pagination-bullet-active {
+        background: #D4AF37 !important;
+        width: 30px !important; /* شكل مستطيل فخم عند التفعيل */
+        border-radius: 5px !important;
+    }
 }

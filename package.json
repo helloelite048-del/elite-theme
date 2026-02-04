@@ -15,7 +15,7 @@
     "development": "webpack --mode development",
     "watch": "webpack --mode development --watch"
   },
-  "author": "elite theme <helloelite048@gmail.com>",
+  "author": "Marwan | elite theme <helloelite048@gmail.com>",
   "dependencies": {
     "@babel/runtime": "^7.28.6",
     "animejs": "^3.2.1",

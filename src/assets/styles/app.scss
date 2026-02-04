@@ -1,7 +1,8 @@
 /**
  * 💎 ELITE THEME - ROYAL LUXURY EDITION
  * --------------------------------------
- * Organized with Smart Variables for Salla Twilight
+ * Organized for Salla Twilight Engine
+ * Developed by : Marwan | Elite Theme
  */
 
 /* --- 1. CORE STRUCTURE & IMPORTS --- */
@@ -38,7 +39,7 @@ html, body {
     color: #ffffff;
 }
 
-/* --- 3. ELITE ANNOUNCEMENT BAR (شريط الإعلانات الذكي) --- */
+/* --- 3. ELITE ANNOUNCEMENT BAR (شريط الإعلانات الذهبي) --- */
 .elite-announcement-bar {
     background: linear-gradient(90deg, #000 0%, #1a1a1a 50%, #000 100%);
     border-bottom: 1px solid rgba(212, 175, 55, 0.3);
@@ -58,6 +59,7 @@ html, body {
             padding: 0 40px; 
             white-space: nowrap;
             font-weight: 600;
+            text-shadow: 0 0 5px rgba(212, 175, 55, 0.3);
         }
     }
     &:hover .marquee-content { animation-play-state: paused; }
@@ -72,7 +74,6 @@ html, body {
     border-bottom: 1px solid var(--glass-border) !important;
 }
 
-/* ضبط البنرات والسلايدر تلقائياً */
 .s-slider-container, .s-banner-container, .s-block-hero-slider .swiper-slide {
     border-radius: var(--elite-radius) !important;
     overflow: hidden !important;
@@ -81,13 +82,13 @@ html, body {
     img {
         width: 100% !important;
         height: 100% !important;
-        object-fit: cover !important; /* الضبط الذكي الذي طلبته */
+        object-fit: cover !important; /* الضبط التلقائي للصور */
         transition: transform 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
     }
     &:hover img { transform: scale(1.05); }
 }
 
-/* --- 5. SMART PRODUCT CARDS (بطاقة المنتج النخبوية) --- */
+/* --- 5. SMART PRODUCT CARDS (بطاقة المنتج والفلاتر) --- */
 .s-product-card, .s-product-card-entry {
     background: var(--glass-bg) !important;
     border: 1px solid var(--glass-border) !important;
@@ -119,7 +120,6 @@ html, body {
         border-color: var(--elite-primary) !important;
         transform: translateY(-8px);
         box-shadow: 0 15px 35px rgba(0,0,0,0.6);
-        
         img { filter: contrast(1.2) brightness(1.1); }
     }
 }
@@ -133,16 +133,37 @@ html, body {
         background: rgba(10, 10, 10, 0.95) !important;
         border: 1px solid var(--elite-primary) !important;
         border-radius: 20px !important;
+        box-shadow: 0 0 50px rgba(212, 175, 55, 0.1) !important;
         
+        .s-quick-view-info .s-product-name { color: #fff !important; }
+        .s-quick-view-info .s-product-price { color: var(--elite-primary) !important; }
+
         .s-button-primary {
             background: linear-gradient(45deg, var(--elite-primary), #fcf6ba) !important;
             color: #000 !important;
             font-weight: 800;
+            border: none !important;
         }
     }
 }
 
-/* --- 7. ELITE UI & TYPOGRAPHY --- */
+/* --- 7. ELITE UI & BUTTON GLOW (الأزرار المتوهجة) --- */
+.s-button-primary {
+    position: relative !important;
+    overflow: hidden !important;
+    background: linear-gradient(135deg, var(--elite-primary) 0%, #F9E4B7 100%) !important;
+    color: #000 !important;
+    border: none !important;
+    border-radius: 8px !important;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3) !important;
+    transition: all 0.3s ease !important;
+
+    &:hover {
+        box-shadow: 0 0 25px rgba(212, 175, 55, 0.5) !important;
+        transform: translateY(-1px);
+    }
+}
+
 .elite-gold-text {
     background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728);
     -webkit-background-clip: text;
@@ -152,37 +173,32 @@ html, body {
 }
 @keyframes goldShine { to { background-position: 200% center; } }
 
-.s-button-primary {
-    background: linear-gradient(135deg, var(--elite-primary) 0%, #F9E4B7 100%) !important;
-    color: #000 !important;
-    border: none !important;
-    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3) !important;
+/* --- 8. ELITE LOADING SPINNER (أيقونة التحميل الذهبية) --- */
+.s-loader, .s-loading-spinner, .s-button-loader {
+    border: 2px solid rgba(212, 175, 55, 0.1) !important;
+    border-top: 2px solid var(--elite-primary) !important;
+    border-radius: 50% !important;
+    animation: elite-spin 0.8s linear infinite !important;
 }
+@keyframes elite-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-/* --- 8. SMART 404 PAGE --- */
+/* --- 9. SMART 404 PAGE & RESPONSIVE --- */
 .elite-error-container {
     height: 75vh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    text-align: center;
-    
     .error-code {
         font-size: clamp(80px, 15vw, 150px);
         font-weight: 900;
         background: linear-gradient(to bottom, var(--elite-primary), #fff);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
-        line-height: 1;
     }
 }
 
-/* --- 9. RESPONSIVE DYNAMICS --- */
 @media (max-width: 768px) {
-    .s-header-container {
-        background: rgba(0, 0, 0, 0.85) !important;
-        backdrop-filter: blur(15px) !important;
-    }
+    .s-header-container { background: rgba(0, 0, 0, 0.85) !important; backdrop-filter: blur(15px) !important; }
     .s-product-card-entry:hover { transform: translateY(-4px); }
 }

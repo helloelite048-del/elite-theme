@@ -58,10 +58,13 @@
       "value": "apple-system"
     },
     {
-      "id": "border_radius",
-      "label": "انحناء الزوايا",
-      "type": "string",
-      "value": "20px"
+      
+  "id": "border_radius",
+  "label": "انحناء الزوايا",
+  "type": "string",
+  "value": "12px" 
+}
+0px"
     }
   ],
   "components": [

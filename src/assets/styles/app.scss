@@ -1,15 +1,8 @@
-h/**
- * /**
+/**
  * 💎 ELITE THEME - ROYAL LUXURY EDITION
  * --------------------------------------
- * Developed by : Marwan | elite theme
- * Contact      : helloelite048@gmail.com
- * Repository   : https://github.com/helloelite048-del/elite-theme
- * --------------------------------------
- * Organized for Salla Twilight Engine
+ * Organized with Smart Variables for Salla Twilight
  */
-
-*/
 
 /* --- 1. CORE STRUCTURE & IMPORTS --- */
 @import './01-settings/tailwind';
@@ -29,266 +22,167 @@ h/**
 @import './04-components/slider';
 @import './05-utilities/elite-luxury';
 
-/* --- 2. ELITE UX & PERFORMANCE --- */
-html {
+/* --- 2. GLOBAL ELITE VARIABLES (الأسماء الذكية) --- */
+:root {
+    --elite-primary: var(--salla-primary-color, #D4AF37);
+    --elite-black: #000000;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --elite-radius: 12px;
+}
+
+html, body {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
-    background-color: #000000;
+    background-color: var(--elite-black) !important;
+    color: #ffffff;
 }
 
-.elite-glass-card {
-    will-change: transform, opacity;
-    transform: translateZ(0);
+/* --- 3. ELITE ANNOUNCEMENT BAR (شريط الإعلانات الذكي) --- */
+.elite-announcement-bar {
+    background: linear-gradient(90deg, #000 0%, #1a1a1a 50%, #000 100%);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    height: 35px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    z-index: 1001;
+
+    .marquee-content {
+        display: flex;
+        animation: elite-marquee 20s linear infinite;
+        span { 
+            color: var(--elite-primary); 
+            font-size: 13px; 
+            padding: 0 40px; 
+            white-space: nowrap;
+            font-weight: 600;
+        }
+    }
+    &:hover .marquee-content { animation-play-state: paused; }
 }
+@keyframes elite-marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
 
-img { content-visibility: auto; }
-
-/* --- 3. APPLE GLASS CART & UI COMPONENTS --- */
-.s-cart-summary, .s-cart-drawer {
-    background: rgba(10, 10, 10, 0.8) !important;
+/* --- 4. SMART HEADER & BANNERS (التنسيق المنضبط) --- */
+.s-header {
+    background: var(--glass-bg) !important;
     backdrop-filter: blur(20px) !important;
     -webkit-backdrop-filter: blur(20px) !important;
-    border-left: 1px solid rgba(212, 175, 55, 0.1) !important;
-    color: #ffffff !important;
-    z-index: 1100 !important;
+    border-bottom: 1px solid var(--glass-border) !important;
 }
 
-.s-cart-item {
-    background: rgba(255, 255, 255, 0.05) !important;
-    border-radius: 15px !important;
-    margin-bottom: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
-}
-
-.s-quantity-input {
-    background: #000 !important;
-    border: 1px solid #D4AF37 !important;
-    color: #D4AF37 !important;
-    border-radius: 8px !important;
-}
-
-/* --- 4. GLOBAL ELITE STYLES (Typography & Buttons) --- */
-h1, h2, h3, .product-title {
-    color: #D4AF37 !important;
-    font-weight: 700 !important;
-}
-
-/* الزر الملكي الموحد */
-.s-button-primary {
-    position: relative !important;
+/* ضبط البنرات والسلايدر تلقائياً */
+.s-slider-container, .s-banner-container, .s-block-hero-slider .swiper-slide {
+    border-radius: var(--elite-radius) !important;
     overflow: hidden !important;
-    border-radius: 50px !important;
-    transition: all 0.4s ease-in-out !important;
-    /* التأكد من وجود الخلفية الذهبية إذا لم تكن مدمجة */import anime from 'animejs/lib/anime.es.js';
-
-// دالة تحريك العناصر عند ظهورها على الشاشة
-const eliteAnimation = () => {
-    // 1. تحريك بطاقات المنتجات واحد تلو الآخر (Stagger effect)
-    anime({
-        targets: '.s-product-card-entry',
-        translateY: [30, 0],
-        opacity: [0, 1],
-        delay: anime.stagger(100), // فرق زمني بين كل كرت
-        easing: 'easeOutExpo',
-        duration: 1200
-    });
-
-    // 2. تحريك العنوان الذهبي بلمعة خفيفة
-    anime({
-        targets: '.elite-gold-text',
-        scale: [0.95, 1],
-        duration: 2000,
-        easing: 'elastic(1, .8)'
-    });
-};
-
-// تشغيل الحركة عند تحميل الصفحة
-document.addEventListener('DOMContentLoaded', eliteAnimation);
-
-    background: linear-gradient(135deg, #D4AF37 0%, #F9E4B7 100%) !important;
-    color: #000 !important;
-}
-
-.s-button-primary::after {
-    content: "";
-    position: absolute;
-    top: -50%;
-    left: -60%;
-    width: 20%;
-    height: 200%;
-    background: linear-gradient(
-        to right,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 0.4) 50%,
-        rgba(255, 255, 255, 0) 100%
-    );
-    transform: rotate(30deg);
-    animation: eliteShine 4s infinite;
-}
-
-.s-button-primary:hover {
-    transform: scale(1.05) !important;
-    box-shadow: 0 0 25px rgba(212, 175, 55, 0.4) !important;
-}
-
-@keyframes eliteShine {
-    0% { left: -60%; }
-    20% { left: 120%; }
-    100% { left: 120%; }
-}
-
-/* --- 5. CATEGORY & FILTERS (Apple Style) --- */
-#filters-menu {
-    --salla-filters-primary-color: #D4AF37;
-    --salla-filters-bg-color: transparent;
-}
-
-#filters-menu .s-filters-title {
-    color: #ffffff !important;
-    font-weight: 700;
-}
-
-#product-filter { background-image: none !important; }
-
-.elite-grid salla-products-list {
-    display: grid;
-    gap: 30px;
-}
-
-/* بطاقة المنتج الفاخرة */
-.s-product-card-entry {
-    background: rgba(255, 255, 255, 0.02) !important;
-    border: 1px solid rgba(255, 255, 255, 0.05) !important;
-    border-radius: 20px !important;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
-}
-
-.s-product-card-entry:hover {
-    transform: translateY(-10px);
-    border-color: rgba(212, 175, 55, 0.3) !important;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4) !important;
-}
-
-/* --- 6. MOBILE OPTIMIZATION --- */
-@media (max-width: 768px) {
-    .s-header-container {
-        background: rgba(0, 0, 0, 0.7) !important;
-        backdrop-filter: blur(15px) !important;
-        -webkit-backdrop-filter: blur(15px) !important;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
-        position: sticky !important;
-        top: 0;
-        z-index: 1000 !important;
+    border: 1px solid var(--glass-border) !important;
+    
+    img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important; /* الضبط الذكي الذي طلبته */
+        transition: transform 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
     }
-    .s-header-menu-button, .s-header-cart-button {
-        color: #D4AF37 !important;
-        background: rgba(255, 255, 255, 0.05) !important;
-        border-radius: 12px !important;
+    &:hover img { transform: scale(1.05); }
+}
+
+/* --- 5. SMART PRODUCT CARDS (بطاقة المنتج النخبوية) --- */
+.s-product-card, .s-product-card-entry {
+    background: var(--glass-bg) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: var(--elite-radius) !important;
+    transition: all 0.4s ease;
+
+    .s-product-card-image {
+        position: relative;
+        aspect-ratio: 1 / 1 !important;
+        overflow: hidden;
+        
+        img {
+            object-fit: cover !important;
+            filter: contrast(1.1) brightness(0.9);
+            transition: all 0.6s ease;
+        }
+
+        /* الفلتر الذهبي التلقائي */
+        &::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+    }
+    
+    &:hover {
+        border-color: var(--elite-primary) !important;
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+        
+        img { filter: contrast(1.2) brightness(1.1); }
     }
 }
-/* نص ذهبي متحرك للعناوين الفخمة فقط */
+
+/* --- 6. SMART QUICK VIEW (نافذة العرض السريع) --- */
+.s-quick-view-wrapper {
+    background: rgba(0, 0, 0, 0.8) !important;
+    backdrop-filter: blur(15px) !important;
+    
+    .s-quick-view-content {
+        background: rgba(10, 10, 10, 0.95) !important;
+        border: 1px solid var(--elite-primary) !important;
+        border-radius: 20px !important;
+        
+        .s-button-primary {
+            background: linear-gradient(45deg, var(--elite-primary), #fcf6ba) !important;
+            color: #000 !important;
+            font-weight: 800;
+        }
+    }
+}
+
+/* --- 7. ELITE UI & TYPOGRAPHY --- */
 .elite-gold-text {
-    background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+    background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-size: 200% auto;
-    animation: goldShine 3s linear infinite;
-    font-weight: 900;
+    animation: goldShine 4s linear infinite;
+}
+@keyframes goldShine { to { background-position: 200% center; } }
+
+.s-button-primary {
+    background: linear-gradient(135deg, var(--elite-primary) 0%, #F9E4B7 100%) !important;
+    color: #000 !important;
+    border: none !important;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3) !important;
 }
 
-@keyframes goldShine {
-    to { background-position: 200% center; }
-}
-
-/* تحويل حاوية البنرات إلى ستايل Apple */
-.s-block-hero-slider {
-    padding: 20px 0;
-    background: #000;
-}
-
-.s-block-hero-slider .swiper-slide {
-    border-radius: 30px; /* زوايا منحنية فخمة */
-    overflow: hidden;
-    border: 1px solid rgba(212, 175, 55, 0.1); /* إطار ذهبي خافت جداً */
-    transition: all 0.5s ease;
-}
-
-/* تأثير التعتيم لبروز النص */
-.s-block-hero-slider img {
-    filter: brightness(0.7); /* تغميق الصورة آلياً ليبرز النص الذهبي */
-    object-fit: cover;
-    transition: transform 1.5s ease;
-}
-
-.s-block-hero-slider .swiper-slide:hover img {
-    transform: scale(1.05); /* حركة زووم ناعمة جداً عند التمرير */
-}
-
-/* تنسيق نصوص البنرات */
-.s-block-hero-slider .slide-content {
-    text-align: right;
-    right: 10% !important;
-}
-
-.s-block-hero-slider h2 {
-    font-size: 3rem !important;
-    font-weight: 900 !important;
-    color: #D4AF37 !important; /* النص الكبير ذهبي */
-    text-shadow: 0 10px 20px rgba(0,0,0,0.5);
-}
-.elite-hero-section {
-    /* جعل السلايدر يتناسب مع نمط أبل */
-    salla-slider {
-        --salla-primary-color: #D4AF37;
-        box-shadow: 0 50px 100px -20px rgba(0, 0, 0, 0.5);
+/* --- 8. SMART 404 PAGE --- */
+.elite-error-container {
+    height: 75vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    
+    .error-code {
+        font-size: clamp(80px, 15vw, 150px);
+        font-weight: 900;
+        background: linear-gradient(to bottom, var(--elite-primary), #fff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        line-height: 1;
     }
-
-    /* تحسين التنقل (Bullets) بين الصور */
-    .swiper-pagination-bullet {
-        background: rgba(212, 175, 55, 0.2) !important;
-        opacity: 1 !important;
-        width: 12px;
-        height: 12px;
-        transition: all 0.3s;
-    }
-
-    .swiper-pagination-bullet-active {
-        background: #D4AF37 !important;
-        width: 30px !important; /* شكل مستطيل فخم عند التفعيل */
-        border-radius: 5px !important;
-    }
-}:root {
-    --elite-primary: var(--salla-primary-color, #D4AF37); /* التاجر يغير هذا فقط */
 }
 
-/* ثم استبدل كل #D4AF37 بهذا المتغير */
-.elite-gold-text {
-    background: linear-gradient(to right, var(--elite-primary), #FCF6BA, var(--elite-primary));
-    /* الباقي كما هو */
+/* --- 9. RESPONSIVE DYNAMICS --- */
+@media (max-width: 768px) {
+    .s-header-container {
+        background: rgba(0, 0, 0, 0.85) !important;
+        backdrop-filter: blur(15px) !important;
+    }
+    .s-product-card-entry:hover { transform: translateY(-4px); }
 }
-
-import anime from 'animejs/lib/anime.es.js';
-
-// دالة تحريك العناصر عند ظهورها على الشاشة
-const eliteAnimation = () => {
-    // 1. تحريك بطاقات المنتجات واحد تلو الآخر (Stagger effect)
-    anime({
-        targets: '.s-product-card-entry',
-        translateY: [30, 0],
-        opacity: [0, 1],
-        delay: anime.stagger(100), // فرق زمني بين كل كرت
-        easing: 'easeOutExpo',
-        duration: 1200
-    });
-
-    // 2. تحريك العنوان الذهبي بلمعة خفيفة
-    anime({
-        targets: '.elite-gold-text',
-        scale: [0.95, 1],
-        duration: 2000,
-        easing: 'elastic(1, .8)'
-    });
-};
-
-// تشغيل الحركة عند تحميل الصفحة
-document.addEventListener('DOMContentLoaded', eliteAnimation);

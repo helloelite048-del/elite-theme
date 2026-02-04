@@ -83,14 +83,28 @@
     <link rel="stylesheet" href="{{ 'fonts/sallaicons.css'|cdn }}"/>
     
     <style>
-        :root {
-            --font-main: '{{theme.font.name}}';
-            --color-primary: {{ theme.color.primary }};
-            --color-primary-dark: {{ theme.color.darker(0.15) }};
-            --color-primary-light: {{ theme.color.lighter(0.15) }};
-            --color-primary-reverse: {{ theme.color.reverse_text }};
-        }
-    </style>
+    :root {
+        --font-main: '{{theme.font.name}}';
+        --color-primary: {{ theme.color.primary }};
+        --color-primary-dark: {{ theme.color.darker(0.15) }};
+        --color-primary-light: {{ theme.color.lighter(0.15) }};
+        --color-primary-reverse: {{ theme.color.reverse_text }};
+        
+        /* 💎 Elite Variables */
+        --elite-gold: #D4AF37;
+        --elite-primary: {{ theme.color.primary }}; 
+        --elite-radius: 12px;
+    }
+
+    /* لمسة فنية: تلوين شريط التمرير بالذهبي */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #000; }
+    ::-webkit-scrollbar-thumb { 
+        background: linear-gradient(to bottom, #D4AF37, #fcf6ba); 
+        border-radius: 10px; 
+    }
+</style>
+
     {# tracking services, custom css feature. #}
     {% hook 'head:end' %}
 </head>

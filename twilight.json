@@ -1,103 +1,98 @@
 {
-    "name": {
-        "ar": "elite theme",
-        "en": "elite theme"
+  "name": "elite theme",
+  "version": "1.0.0",
+  "author": "Marwan",
+  "repository": "https://github.com/helloelite048-del/elite-theme",
+  "author_email": "helloelite048@gmail.com",
+  "colors": {
+    "primary": "#D4AF37",
+    "secondary": "#F9E4B7",
+    "background": "#000000",
+    "text": "#FFFFFF"
+  },
+  "features": [
+    "mega-menu",
+    "fonts",
+    "color",
+    "breadcrumb",
+    "unite-cards-height",
+    "component-featured-products",
+    "component-fixed-banner",
+    "component-fixed-products",
+    "component-products-slider",
+    "component-photos-slider",
+    "component-parallax-background",
+    "component-testimonials",
+    "component-square-photos",
+    "component-store-features",
+    "component-youtube",
+    "menu-images",
+    "filters"
+  ],
+  "settings": [
+    {
+      "id": "header_is_sticky",
+      "label": "تثبت القائمة الرئيسية أعلى الصفحة",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
     },
-    "repository": "https://github.com/helloelite048-del/elite-theme",
-    "author_email": "helloelite048@gmail.com",
-    "colors": {
-        "primary": "#D4AF37",
-        "secondary": "#F9E4B7",
-        "background": "#000000",
-        "text": "#FFFFFF"
+    {
+      "id": "footer_is_dark",
+      "label": "الوضع الداكن (Elite Dark Mode)",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
     },
-    "features": [
-        "mega-menu",
-        "fonts",
-        "color",
-        "breadcrumb",
-        "unite-cards-height",
-        "component-featured-products",
-        "component-fixed-banner",
-        "component-fixed-products",
-        "component-products-slider",
-        "component-photos-slider",
-        "component-parallax-background",
-        "component-testimonials",
-        "component-square-photos",
-        "component-store-features",
-        "component-youtube",
-        "menu-images",
-        "filters"
-    ],
-    "settings": [
-        {
-            "id": "header_is_sticky",
-            "label": "تثبت القائمة الرئيسية أعلى الصفحة",
-            "type": "boolean",
-            "format": "switch",
-            "value": true,
-            "selected": true
-        },
-        {
-            "id": "footer_is_dark",
-            "label": "الوضع الداكن",
-            "type": "boolean",
-            "format": "switch",
-            "value": true,
-            "selected": true
-        },
-        {
-            "id": "sticky_add_to_cart",
-            "label": "تثبيت زر الإضافة والكمية أسفل شاشة الجوال",
-            "type": "boolean",
-            "format": "switch",
-            "value": true,
-            "selected": true
-        },
-        {
-            "id": "theme_font",
-            "label": "الخط الافتراضي",
-            "type": "string",
-            "value": "apple-system"
-        },
-        {
-            "id": "border_radius",
-            "label": "انحناء الزوايا",
-            "type": "string",
-            "value": "20px"
-        }
-    ],
-    "components": [
-        {
-            "key": "elite-luxury-hero",
-            "title": {
-                "ar": "قسم إيليت التعريفي الفخم",
-                "en": "Elite Luxury Hero"
-            },
-            "icon": "sicon-star",
-            "path": "home.elite-hero",
-            "fields": [
-                {
-                    "id": "title",
-                    "type": "string",
-                    "label": "العنوان",
-                    "format": "text",
-                    "value": "نحن لا نبيع مجرد منتجات، نحن نبتكر تجربة إيليت تليق بك."
-                },
-                {
-                    "id": "description",
-                    "type": "string",
-                    "label": "الوصف",
-                    "format": "textarea",
-                    "value": "في متجرنا، نؤمن أن التسوق ليس مجرد عملية شراء، بل هو رحلة تبحث فيها عن التميز."
-                }
-            ]
-        }
-    ],
-    "support_url": null,
-    "description": {
-        "ar": null,
-        "en": null
+    {
+      "id": "sticky_add_to_cart",
+      "label": "تثبيت زر الإضافة والكمية أسفل شاشة الجوال",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
+    },
+    {
+      "id": "theme_font",
+      "label": "الخط الافتراضي",
+      "type": "string",
+      "value": "apple-system"
+    },
+    {
+      "id": "border_radius",
+      "label": "انحناء الزوايا",
+      "type": "string",
+      "value": "20px"
     }
+  ],
+  "components": [
+    {
+      "key": "elite-luxury-hero",
+      "title": {
+        "ar": "قسم إيليت التعريفي الفخم",
+        "en": "Elite Luxury Hero"
+      },
+      "icon": "sicon-star",
+      "path": "home.elite-hero",
+      "fields": [
+        {
+          "id": "title",
+          "type": "string",
+          "label": "العنوان",
+          "format": "text",
+          "value": "نحن لا نبيع مجرد منتجات، نحن نبتكر تجربة إيليت تليق بك."
+        },
+        {
+          "id": "description",
+          "type": "string",
+          "label": "الوصف",
+          "format": "textarea",
+          "value": "في متجرنا، نؤمن أن التسوق ليس مجرد عملية شراء، بل هو رحلة تبحث فيها عن التميز."
+        }
+      ]
+    }
+  ],
+  "description": {
+    "ar": "إصدار النخبة من ثيمات سلة، يجمع بين الأسود الملكي والتفاصيل الذهبية بتجربة مستخدم عالمية.",
+    "en": "The elite edition of Salla themes, combining royal black and gold details with a world-class user experience."
+  }
 }

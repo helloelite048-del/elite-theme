@@ -1,7 +1,7 @@
 {
   "name": "elite theme",
   "version": "1.0.0",
-  "author": "elite theme",
+  "author": "Marwan | elite theme",
   "repository": "https://github.com/helloelite048-del/elite-theme",
   "author_email": "helloelite048@gmail.com",
   "colors": {
@@ -92,7 +92,7 @@
     }
   ],
   "description": {
-    "ar": "إصدار النخبة من ثيمات سلة، يجمع بين الأسود الملكي والتفاصيل الذهبية بتجربة مستخدم عالمية.",
-    "en": "The elite edition of Salla themes, combining royal black and gold details with a world-class user experience."
+    "ar": "ثيم إيليت: الإصدار الفاخر المصمم لمتاجر النخبة. تجربة مستخدم انسيابية مستوحاة من أبل مع تمازج ملكي بين الأسود والذهب.",
+    "en": "Elite Theme: The luxury edition for premium stores. Smooth UX inspired by Apple with a royal blend of black and gold."
   }
 }

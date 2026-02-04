@@ -71,7 +71,32 @@ h1, h2, h3, .product-title {
     overflow: hidden !important;
     border-radius: 50px !important;
     transition: all 0.4s ease-in-out !important;
-    /* التأكد من وجود الخلفية الذهبية إذا لم تكن مدمجة */
+    /* التأكد من وجود الخلفية الذهبية إذا لم تكن مدمجة */import anime from 'animejs/lib/anime.es.js';
+
+// دالة تحريك العناصر عند ظهورها على الشاشة
+const eliteAnimation = () => {
+    // 1. تحريك بطاقات المنتجات واحد تلو الآخر (Stagger effect)
+    anime({
+        targets: '.s-product-card-entry',
+        translateY: [30, 0],
+        opacity: [0, 1],
+        delay: anime.stagger(100), // فرق زمني بين كل كرت
+        easing: 'easeOutExpo',
+        duration: 1200
+    });
+
+    // 2. تحريك العنوان الذهبي بلمعة خفيفة
+    anime({
+        targets: '.elite-gold-text',
+        scale: [0.95, 1],
+        duration: 2000,
+        easing: 'elastic(1, .8)'
+    });
+};
+
+// تشغيل الحركة عند تحميل الصفحة
+document.addEventListener('DOMContentLoaded', eliteAnimation);
+
     background: linear-gradient(135deg, #D4AF37 0%, #F9E4B7 100%) !important;
     color: #000 !important;
 }
@@ -234,3 +259,28 @@ h1, h2, h3, .product-title {
     /* الباقي كما هو */
 }
 
+import anime from 'animejs/lib/anime.es.js';
+
+// دالة تحريك العناصر عند ظهورها على الشاشة
+const eliteAnimation = () => {
+    // 1. تحريك بطاقات المنتجات واحد تلو الآخر (Stagger effect)
+    anime({
+        targets: '.s-product-card-entry',
+        translateY: [30, 0],
+        opacity: [0, 1],
+        delay: anime.stagger(100), // فرق زمني بين كل كرت
+        easing: 'easeOutExpo',
+        duration: 1200
+    });
+
+    // 2. تحريك العنوان الذهبي بلمعة خفيفة
+    anime({
+        targets: '.elite-gold-text',
+        scale: [0.95, 1],
+        duration: 2000,
+        easing: 'elastic(1, .8)'
+    });
+};
+
+// تشغيل الحركة عند تحميل الصفحة
+document.addEventListener('DOMContentLoaded', eliteAnimation);

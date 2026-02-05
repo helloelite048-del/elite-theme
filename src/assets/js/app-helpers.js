@@ -1,3 +1,10 @@
+/**
+ * 💎 ELITE THEME - SECURE APP HELPERS
+ * --------------------------------------
+ * تم تعديل الدوال لتكون "Safe" وتتحقق من وجود العناصر
+ * لضمان عدم توقف الجافا سكريبت في حال غياب عنصر معين.
+ */
+
 export default class AppHelpers {
 
   /**
@@ -10,7 +17,10 @@ export default class AppHelpers {
     document.querySelectorAll(selector).forEach(element => this.toggleElementClassIf(element, classes1, classes2, callback));
     return this;
   }
+
   toggleElementClassIf(elements, classes1, classes2, callback) {
+    if (!elements) return this;
+    
     classes1 = Array.isArray(classes1) ? classes1 : classes1.split(' ');
     classes2 = Array.isArray(classes2) ? classes2 : classes2.split(' ');
     const elementsArray = Array.isArray(elements) ? elements : [elements];
@@ -30,6 +40,7 @@ export default class AppHelpers {
    * @return {null|HTMLElement}
    */
   element(selector) {
+    if (!selector) return null;
     if (typeof selector == 'object') {
       return selector;
     }
@@ -41,24 +52,6 @@ export default class AppHelpers {
   }
 
   /**
-   * @param {string} name
-   * @param {string} selector
-   * @return {Helpers}
-   */
-  watchElement(name, selector) {
-    this[name] = this.element(selector);
-    return this;
-  }
-
-  /**
-   * @param {Object.<string, string>} elements
-   */
-  watchElements(elements) {
-    Object.entries(elements).forEach(element => this.watchElement(element[0], element[1]));
-    return this;
-  }
-
-  /**
    * @param {string} action
    * @param {string|HTMLElement} element
    * @param {function} callback
@@ -66,81 +59,64 @@ export default class AppHelpers {
    * @return {AppHelpers}
    */
   on(action, element, callback, options = {}) {
+    if (!element) return this;
+    
     if (typeof element == 'object') {
-      this.element(element).addEventListener(action, callback, options);
+      const el = this.element(element);
+      if (el) el.addEventListener(action, callback, options);
       return this;
     }
 
-    //if it's selector loop through all of the elements
     document.querySelectorAll(element).forEach(el => el.addEventListener(action, callback, options));
     return this;
   }
 
-  /**
-   * @param {string|HTMLElement} element
-   * @param {function} callback
-   * @return {AppHelpers}
-   */
   onClick(element, callback) {
     return this.on('click', element, callback);
   }
 
-  /**
-   * @param {string|HTMLElement} element
-   * @param {function} callback
-   * @return {AppHelpers}
-   */
-  onKeyUp(element, callback) {
-    return this.on('keyup', element, callback);
-  }
-
-  /**
-   * @param {string|HTMLElement} element
-   * @param {function} callback
-   * @return {AppHelpers}
-   */
   all(element, callback) {
+    if (!element) return this;
     document.querySelectorAll(element).forEach(callback);
     return this;
   }
 
   /**
-   * @param {string|HTMLElement} element
-   * @return {AppHelpers}
+   * الدوال المعدلة لتكون آمنة (Safe Functions)
    */
   hideElement(element) {
-    this.element(element).style.display = 'none';
+    let el = this.element(element);
+    if (el) el.style.display = 'none';
     return this;
   }
 
-  /**
-   * @param {string|HTMLElement} element
-   * @return {AppHelpers}
-   */
   showElement(element, display = 'block') {
-    this.element(element).style.display = display;
+    let el = this.element(element);
+    if (el) el.style.display = display;
     return this;
   }
 
-  /**
-   * 💡 you can pass multi classes: this.removeClass(element, 'class_1', 'class_2', ...)
-   * @param {string|HTMLElement} element
-   * @param {string} className
-   * @return {AppHelpers}
-   */
   removeClass(element, className) {
-    this.element(element).classList.remove(...Array.from(arguments).slice(1));
+    let el = this.element(element);
+    // التحقق من وجود العنصر ومن وجود الـ classList
+    if (el && el.classList) {
+        const classes = Array.from(arguments).slice(1);
+        if (classes.length) el.classList.remove(...classes);
+    }
     return this;
   }
 
-  /**
-   * 💡 you can pass multi classes: this.addClass(element, 'class_1', 'class_2', ...)
-   * @param {string|HTMLElement} element
-   * @param {string} className
-   * @return {AppHelpers}
-   */
   addClass(element, className) {
-    this.element(element).classList.add(...Array.from(arguments).slice(1));
+    let el = this.element(element);
+    if (el && el.classList) {
+        const classes = Array.from(arguments).slice(1);
+        if (classes.length) el.classList.add(...classes);
+    }
     return this;
+  }
+
+  // دالة إضافية مفيدة للتأكد من وجود العنصر قبل تنفيذ أي أمر
+  exists(selector) {
+    return !!document.querySelector(selector);
   }
 }

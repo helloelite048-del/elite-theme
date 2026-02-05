@@ -1,0 +1,98 @@
+{
+  "name": "elite theme",
+  "version": "1.0.0",
+  "author": "Marwan | elite theme",
+  "repository": "https://github.com/helloelite048-del/elite-theme",
+  "author_email": "helloelite048@gmail.com",
+
+  "colors": {
+    "primary": "#D4AF37",
+    "secondary": "#F9E4B7",
+    "background": "#000000",
+    "text": "#FFFFFF"
+  },
+
+  "features": [
+    "mega-menu",
+    "fonts",
+    "color",
+    "breadcrumb",
+    "unite-cards-height",
+    "component-featured-products",
+    "component-fixed-banner",
+    "component-fixed-products",
+    "component-products-slider",
+    "component-photos-slider",
+    "component-parallax-background",
+    "component-testimonials",
+    "component-square-photos",
+    "component-store-features",
+    "component-youtube",
+    "menu-images",
+    "filters",
+    "quick-view"
+  ],
+
+  "settings": [
+    {
+      "id": "header_is_sticky",
+      "label": "تثبيت القائمة الرئيسية أعلى الصفحة",
+      "type": "boolean",
+      "value": true
+    },
+    {
+      "id": "show_elite_announcement",
+      "label": "إظهار شريط الإعلان الذهبي المتحرك",
+      "type": "boolean",
+      "value": true
+    },
+    {
+      "id": "enable_content_protection",
+      "label": "تفعيل حماية الصور والمحتوى (منع السرقة)",
+      "type": "boolean",
+      "value": true
+    },
+    {
+      "id": "elite_border_radius",
+      "label": "انحناء الزوايا الملكي (px)",
+      "type": "string",
+      "value": "12px"
+    },
+    {
+      "id": "enable_image_gold_filter",
+      "label": "تفعيل الفلتر الذهبي التلقائي لصور المنتجات",
+      "type": "boolean",
+      "value": true
+    }
+  ],
+
+  "components": [
+    {
+      "key": "elite-luxury-hero",
+      "title": {
+        "ar": "قسم إيليت التعريفي الفخم",
+        "en": "Elite Luxury Hero"
+      },
+      "icon": "sicon-star",
+      "path": "home.elite-hero",
+      "fields": [
+        {
+          "id": "title",
+          "type": "string",
+          "label": "العنوان الرئيسي",
+          "value": "نحن لا نبيع مجرد منتجات، نحن نبتكر تجربة إيليت تليق بك."
+        },
+        {
+          "id": "parallax_image",
+          "type": "image",
+          "label": "صورة الخلفية (تدعم تأثير البارالاكس)"
+        }
+      ]
+    }
+  ],
+
+  "description": {
+    "ar": "ثيم إيليت: الإصدار الفاخر المصمم لمتاجر النخبة. تجربة مستخدم انسيابية مستوحاة من أبل مع تمازج ملكي بين الأسود والذهب.",
+    "en": "Elite Theme: Luxury edition for premium stores. Smooth Apple-inspired UX with a royal blend of black and gold."
+  }
+}

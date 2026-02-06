@@ -15,13 +15,6 @@
     ]
   },
   "settings": "src/settings.json",
-  "components": [
-    "product",
-    "cart",
-    "customer",
-    "search",
-    "brands",
-    "blog"
-  ],
+  "components": [],
   "preview_url": "https://salla.sa/elite-preview"
 }

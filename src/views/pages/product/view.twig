@@ -14,7 +14,7 @@
                         <div slot="items">
                             {% for image in product.images %}
                                 <div class="swiper-slide">
-                                    <img src="{{ image.url }}" alt="{{ image.alt }}" class="w-full h-full object-cover">
+                                    <img src="{{ image.url }}" alt="{{ image.alt }}" class="w-full h-full object-cover aspect-square rounded-[20px]">
                                 </div>
                             {% endfor %}
                         </div>
@@ -40,9 +40,9 @@
                 <form class="space-y-6 pt-6" onsubmit="return salla.form.onSubmit('cart.addItem', event)">
                     <input type="hidden" name="id" value="{{ product.id }}">
                     
-                    <div class="bg-white/[0.03] p-6 rounded-3xl border border-white/10">
-                        {# تأكد من وجود ملف الأوبشنز في هذا المسار أو قم بتعديله لمسارك الحالي #}
-                        {% include 'pages.product.partials.options' %}
+                    {# تعديل المسار بناءً على ملف الأوبشنز الذي أرفقته #}
+                    <div class="product-options-wrapper bg-white/[0.03] p-6 rounded-3xl border border-white/10 shadow-inner">
+                        {% include 'pages.partials.product.options' %}
                     </div>
 
                     <div class="flex gap-4">
@@ -50,7 +50,7 @@
                             <salla-quantity-input name="quantity" value="1" class="rounded-2xl"></salla-quantity-input>
                         </div>
                         <salla-add-product-button 
-                            class="s-button-primary flex-1 h-14 rounded-2xl font-bold"
+                            class="s-button-primary flex-1 h-14 rounded-2xl font-bold shadow-lg shadow-[#D4AF37]/20"
                             product-id="{{ product.id }}">
                             {{ product.add_to_cart_label }}
                         </salla-add-product-button>
@@ -61,10 +61,24 @@
     </div>
 
     <style>
-        /* تحسين مظهر مسار التنقل ليتناسب مع فخامة المتجر */
+        /* تحسينات بصرية لثيم إيليت */
         salla-breadcrumb {
             --salla-breadcrumb-main-color: #D4AF37;
             font-size: 0.9rem;
+        }
+
+        /* تنسيق صناديق الخيارات لتناسب التصميم الزجاجي */
+        .product-options-wrapper section {
+            background: transparent !important;
+            padding: 0 !important;
+            border: none !important;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-options-wrapper label b {
+            color: #fff !important;
+            margin-bottom: 10px;
+            display: block;
         }
     </style>
 {% endblock %}

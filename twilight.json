@@ -1,20 +1,29 @@
 {
-  "name": "elite theme",
-  "unique_name": "elite_luxury_theme",
-  "version": "1.0.0",
-  "author": "Marwan | elite theme",
-  "engines": {
-    "twilight": "1.2.0"
-  },
-  "assets": {
-    "js": [
-      "public/app.js"
-    ],
-    "css": [
-      "public/app.css"
+    "name": "elite theme",
+    "unique_name": "elite_luxury_theme",
+    "version": "1.0.0",
+    "author": "Marwan | elite theme",
+    "engines": {
+        "twilight": "1.2.0"
+    },
+    "assets": {
+        "js": [
+            "public/app.js"
+        ],
+        "css": [
+            "public/app.css"
+        ]
+    },
+    "settings": "src/settings.json",
+    "components": [],
+    "preview_url": "https://salla.sa/elite-preview",
+    "features": [
+        "mega-menu",
+        "fonts",
+        "color",
+        "breadcrumb",
+        "unite-cards-height",
+        "component-featured-products",
+        "component-fixed-banner"
     ]
-  },
-  "settings": "src/settings.json",
-  "components": [],
-  "preview_url": "https://salla.sa/elite-preview"
 }

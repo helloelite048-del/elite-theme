@@ -1,23 +1,15 @@
 {
-    "name": "elite theme",
-    "unique_name": "elite_luxury_theme",
+    "name": {
+        "ar": "ايليت ثيم",
+        "en": "Elite Theme"
+    },
+    "unique_name": "elite_theme_luxury",
     "version": "1.0.0",
     "author": "Marwan | elite theme",
     "repository": "https://github.com/helloelite048-del/elite-theme",
     "engines": {
         "twilight": "1.2.0"
     },
-    "assets": {
-        "js": [
-            "public/app.js"
-        ],
-        "css": [
-            "public/app.css"
-        ]
-    },
-    "settings": "src/settings.json",
-    "components": [],
-    "preview_url": "https://salla.sa/elite-preview",
     "features": [
         "mega-menu",
         "fonts",
@@ -26,14 +18,21 @@
         "unite-cards-height",
         "component-featured-products",
         "component-fixed-banner",
-        "component-photos-slider",
+        "component-fixed-products",
         "component-products-slider",
+        "component-photos-slider",
         "component-parallax-background",
-        "component-random-testimonials",
         "component-testimonials",
         "component-square-photos",
         "component-store-features",
         "component-youtube",
-        "component-fixed-products"
-    ]
+        "menu-images",
+        "filters"
+    ],
+    "settings": "src/settings.json",
+    "components": [],
+    "description": {
+        "ar": "ايليت ثيم: تصميم عصري يدعم كافة مزايا سلة الاحترافية",
+        "en": "Elite Theme: Modern design supporting all Salla professional features"
+    }
 }

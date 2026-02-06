@@ -283,3 +283,60 @@ img {
     pointer-events: none;
     -webkit-user-drag: none;
 }
+/* تنسيق معرض صور إيليت */
+.details-slider {
+    .swiper-slide {
+        border-radius: 20px;
+        overflow: hidden;
+    }
+    
+    // تنسيق الصور المصغرة (Thumbs)
+    [slot="thumbs"] {
+        .swiper-slide-thumb-active {
+            border-color: #D4AF37 !important;
+            opacity: 1 !important;
+        }
+    }
+}
+
+/* تنسيق خيارات المنتج (الراديو والدروب داون) */
+.elite-options-wrapper {
+    salla-product-options {
+        --s-options-bg: transparent;
+        --s-options-text-color: #ffffff;
+        --s-options-primary-color: #D4AF37;
+        
+        .s-option-label { font-weight: bold; margin-bottom: 15px; }
+    }
+}
+
+/* تنسيق عداد الكمية الذهبي */
+salla-quantity-input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    
+    button { color: #D4AF37 !important; }
+    input { color: #fff !important; }
+}
+
+/* زر الإضافة للسلة - تأثير اللمعان */
+.s-button-primary {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(45deg, #D4AF37, #F9E4B7);
+    color: #000 !important;
+    
+    &:after {
+        content: '';
+        position: absolute;
+        top: -50%; left: -50%;
+        width: 200%; height: 200%;
+        background: rgba(255,255,255,0.2);
+        transform: rotate(45deg);
+        transition: 0.5s;
+    }
+    
+    &:hover:after {
+        left: 120%;
+    }
+}

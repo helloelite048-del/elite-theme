@@ -21,17 +21,18 @@
 }
 
 // 2. الهيكل العام
-html {
-    scroll-behavior: smooth;
-}
-
+html { scroll-behavior: smooth; }
 body {
     background-color: var(--dark-bg) !important;
     color: #ffffff;
     font-family: var(--font-main);
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    -webkit-user-select: none;
+    user-select: none; // حماية المحتوى
 }
+
+img { pointer-events: none; -webkit-user-drag: none; }
 
 // 3. النمط الزجاجي (Glassmorphism)
 .glass-card {
@@ -43,7 +44,7 @@ body {
     transition: all 0.4s ease;
 }
 
-// 4. النص الذهبي (Gold Text Effect)
+// 4. النص الذهبي
 .elite-gold-text {
     background: var(--gold-gradient);
     -webkit-background-clip: text;
@@ -51,13 +52,9 @@ body {
     background-size: 200% auto;
     animation: goldShine 4s linear infinite;
 }
+@keyframes goldShine { to { background-position: 200% center; } }
 
-@keyframes goldShine {
-    to { background-position: 200% center; }
-}
-
-// 5. تخصيص مكونات سلة (Salla Components)
-// الأزرار الذهبية
+// 5. تخصيص مكونات سلة الأساسية
 .s-button-primary, salla-add-product-button button {
     background: var(--gold-gradient) !important;
     color: #000 !important;
@@ -65,267 +62,10 @@ body {
     border: none !important;
     border-radius: 12px !important;
     box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3) !important;
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
     position: relative;
     overflow: hidden;
-
-    &:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 10px 25px rgba(212, 175, 55, 0.5) !important;
-    }
-}
-
-// مدخل الكمية
-salla-quantity-input {
-    .s-quantity-input-container {
-
-
-
-
-/* -------------------------------------------------------------------------- */
-/* ELITE CATEGORY PAGE - تنسيق صفحة التصنيفات الاحترافي                        */
-/* -------------------------------------------------------------------------- */
-
-// 1. تنسيق شبكة المنتجات (Elite Grid)
-.elite-grid {
-    salla-products-list {
-        // التحكم في مظهر البطاقات داخل المكون
-        --s-product-card-bg: rgba(255, 255, 255, 0.03);
-        --s-product-card-border: rgba(255, 255, 255, 0.1);
-        --s-product-card-radius: 25px;
-        --s-product-card-shadow: 0 20px 40px rgba(0,0,0,0.3);
-        
-        display: block; 
-        margin-top: 10px;
-    }
-}
-
-// 2. تنسيق الفلاتر بنمط زجاجي (Backdrop Blur)
-#filters-menu {
-    --s-filter-title-color: #D4AF37; // اللون الذهبي للعناوين
-    --s-filter-label-color: #ffffff;
-    --s-filter-bg: transparent;
-    
-    .s-filter-container {
-        border: none !important;
-        background: transparent !important;
-        padding: 0 !important;
-    }
-
-    // تحسين أزرار الاختيار (Checkboxes)
-    input[type="checkbox"] {
-        border-color: rgba(212, 175, 55, 0.3);
-        &:checked {
-            background-color: #D4AF37;
-            border-color: #D4AF37;
-        }
-    }
-}
-
-// 3. تنسيق قائمة الترتيب (Select Order)
-#product-filter {
-    background-image: none !important; // لإلغاء سهم المتصفح التقليدي
-    cursor: pointer;
     transition: all 0.3s ease;
-    
-    &:hover, &:focus {
-        border-color: #D4AF37;
-        background-color: rgba(255, 255, 255, 0.05);
-        box-shadow: 0 0 15px rgba(212, 175, 55, 0.1);
-    }
-}
 
-// 4. تحسين مسار الصفحة (Breadcrumbs)
-salla-breadcrumb {
-    --s-breadcrumb-main-color: #D4AF37;
-    --s-breadcrumb-text-color: rgba(255, 255, 255, 0.5);
-    font-size: 0.85rem;
-}
-
-// 5. أنيميشن دخول المحتوى (Fade In)
-.main-content {
-    animation: eliteFadeUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-}
-
-@keyframes eliteFadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-        
-        background: var(--glass-white) !important;
-        border: 1px solid var(--glass-border) !important;
-        border-radius: 12px !important;
-        input { color: #fff !important; font-weight: bold; }
-        button { color: var(--primary-gold) !important; }
-    }
-}
-
-// 6. الهيدر والشريط العلوي
-.elite-announcement-bar {
-    background: #000;
-    border-bottom: 1px solid var(--glass-border);
-    padding: 8px 0;
-    .marquee-content span {
-        color: var(--primary-gold);
-        font-weight: 600;
-        text-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
-    }
-}
-
-.s-header {
-    background: rgba(10, 10, 10, 0.8) !important;
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--glass-border);
-}
-
-// 7. بطاقات المنتجات (Product Cards)
-.s-product-card-entry {
-    @extend .glass-card;
-    padding: 12px;
-    
-    &:hover {
-        border-color: var(--primary-gold) !important;
-        transform: translateY(-10px);
-    }
-
-    .s-product-card-image {
-        border-radius: 15px;
-        overflow: hidden;
-        img { transition: transform 0.8s ease; }
-    }
-
-    &:hover .s-product-card-image img {
-        transform: scale(1.1);
-    }
-
-    .s-product-card-content-title a {
-        color: #fff !important;
-        font-weight: 700;
-    }
-
-    .s-product-card-price {
-        color: var(--primary-gold) !important;
-        font-weight: 900;
-    }
-}
-
-// 8. صفحة المنتج (Single Product Page)
-.price-box {
-    @extend .glass-card;
-    padding: 20px;
-    display: inline-flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.elite-options-wrapper {
-    @extend .glass-card;
-    padding: 25px;
-    margin-top: 20px;
-}
-
-// 9. صفحة الهبوط (Landing Page)
-.elite-landing-wrapper {
-    .elite-timer {
-        --s-count-down-color: var(--primary-gold);
-        --s-count-down-bg: rgba(212, 175, 55, 0.1);
-    }
-    
-    .elite-checkout-widget {
-        .s-mini-checkout-widget-container {
-            background: var(--glass-white) !important;
-            border: 1px solid var(--glass-border) !important;
-            border-radius: 20px;
-            padding: 20px;
-        }
-    }
-}
-
-// 10. الحركات (Reveal Animations)
-.reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-    
-    &.active {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-// 11. السكرول بار (Scrollbar)
-::-webkit-scrollbar {
-    width: 8px;
-}
-::-webkit-scrollbar-track {
-    background: var(--dark-bg);
-}
-::-webkit-scrollbar-thumb {
-    background: var(--primary-gold);
-    border-radius: 10px;
-    border: 2px solid var(--dark-bg);
-}
-
-// 12. حماية المحتوى (تعزيز برمجياً)
-body {
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    user-select: none;
-}
-img {
-    pointer-events: none;
-    -webkit-user-drag: none;
-}
-/* تنسيق معرض صور إيليت */
-.details-slider {
-    .swiper-slide {
-        border-radius: 20px;
-        overflow: hidden;
-    }
-    
-    // تنسيق الصور المصغرة (Thumbs)
-    [slot="thumbs"] {
-        .swiper-slide-thumb-active {
-            border-color: #D4AF37 !important;
-            opacity: 1 !important;
-        }
-    }
-}
-
-/* تنسيق خيارات المنتج (الراديو والدروب داون) */
-.elite-options-wrapper {
-    salla-product-options {
-        --s-options-bg: transparent;
-        --s-options-text-color: #ffffff;
-        --s-options-primary-color: #D4AF37;
-        
-        .s-option-label { font-weight: bold; margin-bottom: 15px; }
-    }
-}
-
-/* تنسيق عداد الكمية الذهبي */
-salla-quantity-input {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    
-    button { color: #D4AF37 !important; }
-    input { color: #fff !important; }
-}
-
-/* زر الإضافة للسلة - تأثير اللمعان */
-.s-button-primary {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(45deg, #D4AF37, #F9E4B7);
-    color: #000 !important;
-    
     &:after {
         content: '';
         position: absolute;
@@ -335,8 +75,76 @@ salla-quantity-input {
         transform: rotate(45deg);
         transition: 0.5s;
     }
-    
-    &:hover:after {
-        left: 120%;
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(212, 175, 55, 0.5) !important;
+        &:after { left: 120%; }
     }
+}
+
+salla-quantity-input {
+    .s-quantity-input-container {
+        background: var(--glass-white) !important;
+        border: 1px solid var(--glass-border) !important;
+        border-radius: 12px !important;
+        input { color: #fff !important; font-weight: bold; }
+        button { color: var(--primary-gold) !important; }
+    }
+}
+
+// 6. صفحة التصنيفات والشبكة
+.elite-grid salla-products-list {
+    --s-product-card-bg: rgba(255, 255, 255, 0.03);
+    --s-product-card-border: rgba(255, 255, 255, 0.1);
+    --s-product-card-radius: 25px;
+    display: block; margin-top: 10px;
+}
+
+#filters-menu {
+    --s-filter-title-color: var(--primary-gold);
+    --s-filter-label-color: #ffffff;
+    .s-filter-container { background: transparent !important; border: none !important; }
+}
+
+// 7. صفحة المنتج (Details)
+.details-slider {
+    .swiper-slide { border-radius: 20px; overflow: hidden; }
+    [slot="thumbs"] .swiper-slide-thumb-active { border-color: var(--primary-gold) !important; }
+}
+
+.elite-options-wrapper {
+    @extend .glass-card;
+    padding: 25px;
+    salla-product-options {
+        --s-options-bg: transparent;
+        --s-options-text-color: #ffffff;
+        --s-options-primary-color: var(--primary-gold);
+    }
+}
+
+// 8. الهيدر والتحسينات البصرية
+.s-header {
+    background: rgba(10, 10, 10, 0.8) !important;
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+salla-breadcrumb {
+    --s-breadcrumb-main-color: var(--primary-gold);
+    --s-breadcrumb-text-color: rgba(255, 255, 255, 0.5);
+}
+
+// 9. الحركات والسكرول بار
+.reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    &.active { opacity: 1; transform: translateY(0); }
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--dark-bg); }
+::-webkit-scrollbar-thumb {
+    background: var(--primary-gold);
+    border-radius: 10px;
+    border: 2px solid var(--dark-bg);
 }

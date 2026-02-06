@@ -78,6 +78,87 @@ body {
 // مدخل الكمية
 salla-quantity-input {
     .s-quantity-input-container {
+
+
+
+
+/* -------------------------------------------------------------------------- */
+/* ELITE CATEGORY PAGE - تنسيق صفحة التصنيفات الاحترافي                        */
+/* -------------------------------------------------------------------------- */
+
+// 1. تنسيق شبكة المنتجات (Elite Grid)
+.elite-grid {
+    salla-products-list {
+        // التحكم في مظهر البطاقات داخل المكون
+        --s-product-card-bg: rgba(255, 255, 255, 0.03);
+        --s-product-card-border: rgba(255, 255, 255, 0.1);
+        --s-product-card-radius: 25px;
+        --s-product-card-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        
+        display: block; 
+        margin-top: 10px;
+    }
+}
+
+// 2. تنسيق الفلاتر بنمط زجاجي (Backdrop Blur)
+#filters-menu {
+    --s-filter-title-color: #D4AF37; // اللون الذهبي للعناوين
+    --s-filter-label-color: #ffffff;
+    --s-filter-bg: transparent;
+    
+    .s-filter-container {
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+    }
+
+    // تحسين أزرار الاختيار (Checkboxes)
+    input[type="checkbox"] {
+        border-color: rgba(212, 175, 55, 0.3);
+        &:checked {
+            background-color: #D4AF37;
+            border-color: #D4AF37;
+        }
+    }
+}
+
+// 3. تنسيق قائمة الترتيب (Select Order)
+#product-filter {
+    background-image: none !important; // لإلغاء سهم المتصفح التقليدي
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+    &:hover, &:focus {
+        border-color: #D4AF37;
+        background-color: rgba(255, 255, 255, 0.05);
+        box-shadow: 0 0 15px rgba(212, 175, 55, 0.1);
+    }
+}
+
+// 4. تحسين مسار الصفحة (Breadcrumbs)
+salla-breadcrumb {
+    --s-breadcrumb-main-color: #D4AF37;
+    --s-breadcrumb-text-color: rgba(255, 255, 255, 0.5);
+    font-size: 0.85rem;
+}
+
+// 5. أنيميشن دخول المحتوى (Fade In)
+.main-content {
+    animation: eliteFadeUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes eliteFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+        
         background: var(--glass-white) !important;
         border: 1px solid var(--glass-border) !important;
         border-radius: 12px !important;

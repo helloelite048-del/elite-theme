@@ -8,14 +8,20 @@
 {% extends "layouts.master" %}
 
 {% block content %}
-    {# 1. قسم إيليت الفخم (واجهة المتجر) #}
-    <div class="elite-hero-container reveal animate-on-load">
-        {% component 'home.elite-hero' %}
-    </div>
+    <div class="home-wrapper bg-black min-h-screen">
+        
+        {# 1. قسم إيليت الفخم (واجهة المتجر الرئيسية) #}
+        {# ملاحظة: تأكد من إنشاء المكون home.elite-hero في ملف settings.json #}
+        <section class="elite-hero-container reveal active">
+            {% component 'home.elite-hero' %}
+        </section>
 
-    {# 2. مكونات سلة التلقائية (التي يضيفها التاجر من لوحة التحكم) #}
-    <div class="salla-home-components">
-        {% component home %}
+        {# 2. مكونات سلة التلقائية (التي يتم سحبها من لوحة التحكم) #}
+        {# قمنا بوضعها داخل حاوية للتحكم في المسافات والتنسيق الزجاجي #}
+        <main class="salla-home-components container mx-auto px-4 md:px-8 space-y-20 pb-20">
+            {% component home %}
+        </main>
+
     </div>
 {% endblock %}
 
@@ -24,35 +30,75 @@
     
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // تأثير الظهور التدريجي عند التمرير
-            const observer = new IntersectionObserver((entries) => {
+            // تأثير الظهور التدريجي (Reveal) عند التمرير بشكل احترافي
+            const revealElements = document.querySelectorAll('.reveal, .s-block, salla-products-slider, .s-product-card-entry');
+            
+            const observerOptions = {
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const revealObserver = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('active');
+                        // بمجرد ظهور العنصر، نتوقف عن مراقبته لتحسين الأداء
+                        revealObserver.unobserve(entry.target);
                     }
                 });
-            }, { threshold: 0.1 });
+            }, observerOptions);
 
-            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+            revealElements.forEach(el => {
+                // إضافة كلاس reveal للمكونات التلقائية لضمان تفاعلها
+                el.classList.add('reveal');
+                revealObserver.observe(el);
+            });
         });
     </script>
 
     <style>
-        /* إضافة حركة انسيابية للقسم عند التحميل */
+        /* تحسينات الصفحة الرئيسية لثيم إيليت */
+        .s-block {
+            margin-bottom: 5rem !important;
+        }
+
+        /* تنسيق عناوين الأقسام التلقائية لتكون ذهبية */
+        .s-block-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 2.5rem;
+            color: #fff;
+            position: relative;
+        }
+        
+        .s-block-title:after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #D4AF37;
+            margin: 15px auto 0;
+            border-radius: 10px;
+        }
+
+        /* تأثير الـ Reveal للعناصر */
         .reveal {
             opacity: 0;
-            transform: translateY(30px);
-            transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+            transform: translateY(40px);
+            transition: opacity 1s cubic-bezier(0.2, 0.8, 0.2, 1), 
+                        transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+            will-change: transform, opacity;
         }
+
         .reveal.active {
             opacity: 1;
             transform: translateY(0);
         }
-        .animate-on-load {
-            animation: eliteFadeIn 1.2s forwards;
-        }
-        @keyframes eliteFadeIn {
-            to { opacity: 1; transform: translateY(0); }
+
+        /* تحسين السلايدرات التلقائية لتبدو زجاجية */
+        salla-products-slider, salla-photos-slider {
+            padding: 20px 0;
         }
     </style>
 {% endblock %}

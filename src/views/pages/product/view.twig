@@ -1,7 +1,8 @@
 {% extends "layouts.master" %}
 {% block content %}
     <div class="container mx-auto py-10 px-4 md:pt-28">
-        <nav class="breadcrumbs mb-8 opacity-40 hover:opacity-100 transition-opacity">
+        {# مسار التنقل مع لمسة ثيم إيليت الذهبية #}
+        <nav class="breadcrumbs mb-8 opacity-60 hover:opacity-100 transition-opacity" style="--salla-breadcrumb-main-color: #D4AF37;">
             <salla-breadcrumb></salla-breadcrumb>
         </nav>
 
@@ -40,7 +41,8 @@
                     <input type="hidden" name="id" value="{{ product.id }}">
                     
                     <div class="bg-white/[0.03] p-6 rounded-3xl border border-white/10">
-                        {% include 'pages.partials.product.options' %}
+                        {# تأكد من وجود ملف الأوبشنز في هذا المسار أو قم بتعديله لمسارك الحالي #}
+                        {% include 'pages.product.partials.options' %}
                     </div>
 
                     <div class="flex gap-4">
@@ -57,4 +59,12 @@
             </div>
         </div>
     </div>
+
+    <style>
+        /* تحسين مظهر مسار التنقل ليتناسب مع فخامة المتجر */
+        salla-breadcrumb {
+            --salla-breadcrumb-main-color: #D4AF37;
+            font-size: 0.9rem;
+        }
+    </style>
 {% endblock %}

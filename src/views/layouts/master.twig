@@ -11,27 +11,48 @@
 
     <style>
         :root {
-            /* جلب القيم من الـ Config الذي صممته يا مروان */
             --elite-primary: {{ theme.settings.main_accent_color|default('#D4AF37') }};
             --glass-opacity: {{ theme.settings.elite_glass_opacity|default('0.05') }};
+        }
+
+        /* إضافة تنسيق البنر الثابت (Sticky Bar) */
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        /* تحسين مظهر الميجا منيو الزجاجي */
+        salla-menu {
+            --menu-bg-color: rgba(10, 10, 10, 0.9);
+            --menu-text-color: #ffffff;
+            --menu-item-hover-color: var(--elite-primary);
         }
     </style>
 </head>
 
 <body class="{{ body_class }} {% if store.language.dir == 'rtl' %}rtl{% endif %}">
     
-    {# 1. شريط الإعلانات الذهبي المتحرك (الذي صممته في الـ CSS) #}
+    {# 1. شريط الإعلانات الذهبي المتحرك #}
     <div class="elite-announcement-bar">
         <div class="marquee-content">
-            {# يمكنك ربط هذا النص بإعدادات الثيم لاحقاً #}
             <span>✨ شحن مجاني للطلبات فوق 500 ريال</span>
             <span>💎 خصم خاص بمناسبة الإطلاق الحصري</span>
-            <span>✨ شحن مجاني للطلبات فوق 500 ريال</span>
         </div>
     </div>
 
-    {# 2. الهيدر الذكي #}
-    {% include 'layouts.header' %}
+    {# 2. الهيدر الذكي مع تفعيل خاصية الثبات (Sticky) #}
+    <header class="sticky-header">
+        {% include 'layouts.header' %}
+        
+        {# تفعيل الميجا منيو برمجياً هنا لضمان عملها مع خيارات سلة #}
+        <div class="bg-black/20 backdrop-blur-lg border-b border-white/5">
+            <div class="container mx-auto">
+                <salla-menu></salla-menu>
+            </div>
+        </div>
+    </header>
 
     {# 3. محتوى المتجر #}
     <main id="app-content" class="min-h-screen">
@@ -41,7 +62,6 @@
     {# 4. الفوتر الملكي #}
     {% include 'layouts.footer' %}
 
-    {# استدعاء محرك الجافا سكريبت (Elite Script) #}
     <script defer src="{{ asset_url }}app.js"></script>
     
     {{ store.settings.footer_code | raw }}

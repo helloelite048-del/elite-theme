@@ -1,95 +1,204 @@
-/*
- * IMPORTANT NOTE: Theme based on Tailwindcss but for the purpose of simplifing the DOM we use
- * tailwind classes with @apply directive in the SCSS files
-*/
-
 /**
- * SETTINGS
- * Tailwind.............Import tailwind.
- * Fonts................Any font files.
- * Global...............Project-specific, globally available variables.
- * Breakpoints..........Mixins and variables for responsive styles.
- *
- * GENERIC
- * Common...............All commn styles and assistan classes and common style fixes
- * Reset................Reset specific elements to make them easier to style in other contexts.
- * Animations...........Some of animations from anime.css
- * Lazyload.............Lazyload placeholder styles
- * RTL..................Specific styles for RTL.
- * LTR..................Specific styles for LTR.
- *
- * ELEMENTS
- * Forms................Element-level form styling.
- * Buttons..............Specific styles for buttons.
- * Radio................Specific styles for custom radio button.
- * Radio Images.........Specific styles for radio images, used in product options.
- *
- * COMPONENTS
- * Header...............Specific styles for header styles.
- * Footer...............Specific styles for footer styles.
- * Menu.................Specific styles for main menu and mobile menu styles.
- * User Menu............Specific styles for user menu dropdown.
- * User Pages...........Specific styles for user pages like profile, notifications, orders...
- * Home Blocks..........Specific styles for home blocks.
- * Slider...............Specific styles for sliders.
- * Product..............Specific styles for single product page and it's elements.
- * Brands...............Specific styles for brands page.
- * Placeholder..........Specific styles for no content placeholders.
- * Gifting..............Specific styles for gifting system.
- * Loyalty..............Specific styles for loyalty system.
- *
- * UTILITIES
- * Chat Bots............Specific styles for chats bots widget.
- * Swal.................Specific styles for Sweet Alert addon.
- * Safari Fixes.........Specific styles for Safari Browser.
- *
- * EMBEDED ADDONS
- * Lite Youtube Embed...Specific styles for lite-youtube-embed addon.
- * Swiper...............Specific styles for swiper slider addon.
- * MMenu................Specific styles for mmenu addon.
- *
-*/
+ * 💎 ELITE THEME - ROYAL LUXURY EDITION
+ * --------------------------------------
+ * Organized for Salla Twilight Engine
+ * Developed by : Marwan | Elite Theme
+ */
 
+/* --- 1. CORE STRUCTURE & IMPORTS --- */
 @import './01-settings/tailwind';
 @import './01-settings/fonts';
 @import './01-settings/global';
 @import './01-settings/breakpoints';
-
 @import './02-generic/reset';
 @import './02-generic/common';
-@import './02-generic/tooltip';
 @import './02-generic/animations';
-@import './02-generic/lazyload';
 @import './02-generic/rtl';
-@import './02-generic/ltr';
-@import './02-generic/mixins';
-
-@import './03-elements/form';
 @import './03-elements/buttons';
-@import './03-elements/radio';
-@import './03-elements/radio-images';
-
+@import './03-elements/form';
 @import './04-components/header';
 @import './04-components/footer';
-@import './04-components/menus';
-@import './04-components/user-menu';
-@import './04-components/user-pages';
 @import './04-components/home-blocks';
-@import './04-components/slider';
 @import './04-components/product';
-@import './04-components/brands';
-@import './04-components/no-content-placeholder';
-@import './04-components/gifting';
-@import './04-components/loyalty';
-@import './04-components/virtooal';
-@import './04-components/landing-page';
-@import './04-components/filters';
-@import './04-components/add-product-toast';
+@import './04-components/slider';
+@import './05-utilities/elite-luxury';
 
-@import './05-utilities/chat-bots';
-@import './05-utilities/swal';
-@import './05-utilities/safari-fixes';
-@import './05-utilities/font-customization';
+/* --- 2. GLOBAL ELITE VARIABLES (الأسماء الذكية) --- */
+:root {
+    --elite-primary: var(--salla-primary-color, #D4AF37);
+    --elite-black: #000000;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --elite-radius: 12px;
+}
 
-@import 'lite-youtube-embed/src/lite-yt-embed.css';
-@import 'mmenu-light/dist/mmenu-light.css';
+html, body {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    background-color: var(--elite-black) !important;
+    color: #ffffff;
+}
+
+/* --- 3. ELITE ANNOUNCEMENT BAR (شريط الإعلانات الذهبي) --- */
+.elite-announcement-bar {
+    background: linear-gradient(90deg, #000 0%, #1a1a1a 50%, #000 100%);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    height: 35px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    z-index: 1001;
+
+    .marquee-content {
+        display: flex;
+        animation: elite-marquee 20s linear infinite;
+        span { 
+            color: var(--elite-primary); 
+            font-size: 13px; 
+            padding: 0 40px; 
+            white-space: nowrap;
+            font-weight: 600;
+            text-shadow: 0 0 5px rgba(212, 175, 55, 0.3);
+        }
+    }
+    &:hover .marquee-content { animation-play-state: paused; }
+}
+@keyframes elite-marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+
+/* --- 4. SMART HEADER & BANNERS (التنسيق المنضبط) --- */
+.s-header {
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border-bottom: 1px solid var(--glass-border) !important;
+}
+
+.s-slider-container, .s-banner-container, .s-block-hero-slider .swiper-slide {
+    border-radius: var(--elite-radius) !important;
+    overflow: hidden !important;
+    border: 1px solid var(--glass-border) !important;
+    
+    img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important; /* الضبط التلقائي للصور */
+        transition: transform 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+    &:hover img { transform: scale(1.05); }
+}
+
+/* --- 5. SMART PRODUCT CARDS (بطاقة المنتج والفلاتر) --- */
+.s-product-card, .s-product-card-entry {
+    background: var(--glass-bg) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: var(--elite-radius) !important;
+    transition: all 0.4s ease;
+
+    .s-product-card-image {
+        position: relative;
+        aspect-ratio: 1 / 1 !important;
+        overflow: hidden;
+        
+        img {
+            object-fit: cover !important;
+            filter: contrast(1.1) brightness(0.9);
+            transition: all 0.6s ease;
+        }
+
+        /* الفلتر الذهبي التلقائي */
+        &::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+    }
+    
+    &:hover {
+        border-color: var(--elite-primary) !important;
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+        img { filter: contrast(1.2) brightness(1.1); }
+    }
+}
+
+/* --- 6. SMART QUICK VIEW (نافذة العرض السريع) --- */
+.s-quick-view-wrapper {
+    background: rgba(0, 0, 0, 0.8) !important;
+    backdrop-filter: blur(15px) !important;
+    
+    .s-quick-view-content {
+        background: rgba(10, 10, 10, 0.95) !important;
+        border: 1px solid var(--elite-primary) !important;
+        border-radius: 20px !important;
+        box-shadow: 0 0 50px rgba(212, 175, 55, 0.1) !important;
+        
+        .s-quick-view-info .s-product-name { color: #fff !important; }
+        .s-quick-view-info .s-product-price { color: var(--elite-primary) !important; }
+
+        .s-button-primary {
+            background: linear-gradient(45deg, var(--elite-primary), #fcf6ba) !important;
+            color: #000 !important;
+            font-weight: 800;
+            border: none !important;
+        }
+    }
+}
+
+/* --- 7. ELITE UI & BUTTON GLOW (الأزرار المتوهجة) --- */
+.s-button-primary {
+    position: relative !important;
+    overflow: hidden !important;
+    background: linear-gradient(135deg, var(--elite-primary) 0%, #F9E4B7 100%) !important;
+    color: #000 !important;
+    border: none !important;
+    border-radius: 8px !important;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3) !important;
+    transition: all 0.3s ease !important;
+
+    &:hover {
+        box-shadow: 0 0 25px rgba(212, 175, 55, 0.5) !important;
+        transform: translateY(-1px);
+    }
+}
+
+.elite-gold-text {
+    background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% auto;
+    animation: goldShine 4s linear infinite;
+}
+@keyframes goldShine { to { background-position: 200% center; } }
+
+/* --- 8. ELITE LOADING SPINNER (أيقونة التحميل الذهبية) --- */
+.s-loader, .s-loading-spinner, .s-button-loader {
+    border: 2px solid rgba(212, 175, 55, 0.1) !important;
+    border-top: 2px solid var(--elite-primary) !important;
+    border-radius: 50% !important;
+    animation: elite-spin 0.8s linear infinite !important;
+}
+@keyframes elite-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* --- 9. SMART 404 PAGE & RESPONSIVE --- */
+.elite-error-container {
+    height: 75vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    .error-code {
+        font-size: clamp(80px, 15vw, 150px);
+        font-weight: 900;
+        background: linear-gradient(to bottom, var(--elite-primary), #fff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+}
+
+@media (max-width: 768px) {
+    .s-header-container { background: rgba(0, 0, 0, 0.85) !important; backdrop-filter: blur(15px) !important; }
+    .s-product-card-entry:hover { transform: translateY(-4px); }
+}

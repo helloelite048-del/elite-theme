@@ -1,0 +1,46 @@
+{#
+| Variable                                          | Type                | Description                                                    |
+|---------------------------------------------------|---------------------|----------------------------------------------------------------|
+| component                                         | object              |                                                                |
+| component.id                                      | string              |                                                                |
+| component.fields.title                            | string              | العنوان من لوحة التحكم                                          |
+| component.fields.description                      | string              | الوصف من لوحة التحكم                                          |
+#}
+
+<section class="elite-hero-section py-20 px-4 text-center overflow-hidden">
+    <div class="container mx-auto">
+        <div class="elite-glass-card p-10 md:p-20 rounded-[40px] border border-[rgba(255,255,255,0.1)] backdrop-blur-xl bg-[rgba(255,255,255,0.02)] transition-all duration-700 hover:border-[#D4AF37]/30">
+            
+            {# العنوان - لاحظ استخدام component.fields #}
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 tracking-tight text-[#D4AF37] animate-fade-in">
+                {{ component.fields.title }}
+            </h1>
+
+            {# الوصف #}
+            <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-10 leading-relaxed font-light">
+                {{ component.fields.description }}
+            </p>
+
+            {# زر تفاعلي بنمط إيليت #}
+            <div class="flex justify-center gap-4">
+                <a href="/products" class="s-button-primary px-12 py-4 text-lg font-bold rounded-full shadow-[0_0_20px_rgba(212,175,55,0.2)]">
+                    تسوق الآن
+                </a>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<style>
+    .elite-hero-section {
+        background: radial-gradient(circle at center, #121212 0%, #000000 100%);
+    }
+    .animate-fade-in {
+        animation: fadeIn 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>

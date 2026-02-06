@@ -6,10 +6,39 @@ window.fslightbox = Lightbox;
 class Home extends BasePage {
     onReady() {
         this.initFeaturedTabs();
+        this.initEliteThemeEffects(); // إضافة تأثيرات إيليت ثيم
+    }
+
+    /**
+     * وظيفة تفعيل أنيميشن الظهور التدريجي (Reveal)
+     * تم استخدام IntersectionObserver لأفضل أداء وسلاسة
+     */
+    initEliteThemeEffects() {
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        if (revealElements.length === 0) return;
+
+        const observerOptions = {
+            threshold: 0.1, // يبدأ التأثير عند ظهور 10% من العنصر
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // التوقف عن المراقبة بعد الظهور لتحسين استهلاك الذاكرة
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        revealElements.forEach(el => observer.observe(el));
     }
 
     /**
      * used in views/components/home/featured-products-style*.twig
+     * كود سلة الأصلي (تم الحفاظ عليه بالكامل)
      */
     initFeaturedTabs() {
         app.all('.tab-trigger', el => {

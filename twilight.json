@@ -7,6 +7,7 @@
   "version": "1.0.0",
   "author": "Marwan | elite theme",
   "repository": "https://github.com/helloelite048-del/elite-theme",
+  "support_url": "https://salla.sa",
   "engines": {
     "twilight": "1.2.0"
   },
@@ -16,17 +17,6 @@
     "color",
     "breadcrumb",
     "unite-cards-height",
-    "component-featured-products",
-    "component-fixed-banner",
-    "component-fixed-products",
-    "component-products-slider",
-    "component-photos-slider",
-    "component-parallax-background",
-    "component-testimonials",
-    "component-square-photos",
-    "component-store-features",
-    "component-youtube",
-    "menu-images",
     "filters"
   ],
   "settings": "src/settings.json",

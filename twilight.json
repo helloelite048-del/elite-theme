@@ -1,38 +1,34 @@
 {
-    "name": {
-        "ar": "ايليت ثيم",
-        "en": "Elite Theme"
-    },
-    "unique_name": "elite_theme_luxury",
-    "version": "1.0.0",
-    "author": "Marwan | elite theme",
-    "repository": "  https://github.com/helloelite048-del/elite-theme  ",
-    "engines": {
-        "twilight": "1.2.0"
-    },
-    "features": [
-        "mega-menu",
-        "fonts",
-        "color",
-        "breadcrumb",
-        "unite-cards-height",
-        "component-featured-products",
-        "component-fixed-banner",
-        "component-fixed-products",
-        "component-products-slider",
-        "component-photos-slider",
-        "component-parallax-background",
-        "component-testimonials",
-        "component-square-photos",
-        "component-store-features",
-        "component-youtube",
-        "menu-images",
-        "filters"
-    ],
-    "settings": "src/settings.json",
-    "components": [],
-    "description": {
-        "ar": "ايليت ثيم: تصميم عصري يدعم كافة مزايا سلة الاحترافية",
-        "en": "Elite Theme: Modern design supporting all Salla professional features"
-    }
+  "name": {
+    "ar": "ايليت ثيم",
+    "en": "Elite Theme"
+  },
+  "unique_name": "elite_luxury_theme",
+  "version": "1.0.0",
+  "author": "Marwan | elite theme",
+  "repository": "https://github.com/helloelite048-del/elite-theme",
+  "engines": {
+    "twilight": "1.2.0"
+  },
+  "features": [
+    "mega-menu",
+    "fonts",
+    "color",
+    "breadcrumb",
+    "unite-cards-height",
+    "component-featured-products",
+    "component-fixed-banner",
+    "component-fixed-products",
+    "component-products-slider",
+    "component-photos-slider",
+    "component-parallax-background",
+    "component-testimonials",
+    "component-square-photos",
+    "component-store-features",
+    "component-youtube",
+    "menu-images",
+    "filters"
+  ],
+  "settings": "src/settings.json",
+  "components": []
 }

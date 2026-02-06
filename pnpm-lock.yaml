@@ -37,13 +37,13 @@ importers:
         specifier: ^7.28.5
         version: 7.28.5(@babel/core@7.28.6)
       '@salla.sa/twilight':
-        specifier: ^2.14.313
+        specifier: 2.14.313
         version: 2.14.313(@jitsu/protocols@1.10.0)(@types/dlv@1.1.5)(webpack@5.103.0)
       '@salla.sa/twilight-components':
-        specifier: ^2.14.313
-        version: 2.14.313(@jitsu/protocols@1.10.0)(@types/dlv@1.1.5)(webpack@5.103.0)
+        specifier: 2.14.345
+        version: 2.14.345(@jitsu/protocols@1.10.0)(@types/dlv@1.1.5)(webpack@5.103.0)
       '@salla.sa/twilight-tailwind-theme':
-        specifier: ^2.14.313
+        specifier: 2.14.313
         version: 2.14.313
       '@tailwindcss/forms':
         specifier: ^0.5.11
@@ -993,20 +993,31 @@ packages:
     resolution: {integrity: sha512-WYa2tUVV5HiArWPB3ydlOc4R2ivq0IDrlqhMi3l7mVsFEXNcTfxYFPIHXHXIh/ca/y/V5N4E1zecyxdIBjYnkQ==}
     engines: {node: '>= 10.0.0'}
 
-  '@salla.sa/applepay@2.14.313':
-    resolution: {integrity: sha512-V4BH/iF36CuVBohxwBquSCltuQxFERS24+7OliGLwf+HE7B1zO+sHiYh2HvYWNaAs37wEBV0lwuVzlsyAvBj3A==}
+  '@salla.sa/applepay@2.14.345':
+    resolution: {integrity: sha512-7U3xSJsGseSPbvr0n891UmK53mcZ/xPftFmkPNZzpjsln95c9+P+Q7vdZ8Sxnr4OUGvKDp5nIjeJlodTRs7Mdg==}
 
   '@salla.sa/base@2.14.313':
     resolution: {integrity: sha512-iFr2olqDvmAQDMyC9pIHF4HYbAoyEDBmlGOeiilP2cwhjclUHTsjmabAs7+k8XChJRAt1ePDRtVUnHUt3ovDUw==}
 
-  '@salla.sa/twilight-components@2.14.313':
-    resolution: {integrity: sha512-VFuCYSgxbRsdO+ONEQ7bjSYArJN+Gie+zE2nF4TLHcWV3s3zghrvZFJ0+8vZ51K35T0WMau5UhQCdqZxNvPPTg==}
+  '@salla.sa/base@2.14.345':
+    resolution: {integrity: sha512-uLsfgAcjBLABe4l7yij/KpSW8ChYzLWgQv7RswqVviHPinppAma9gyPW1KnHft/4Ha3IKdgSXI5xMd1pD+EIng==}
+
+  '@salla.sa/twilight-components@2.14.345':
+    resolution: {integrity: sha512-4T0RVQ+omj35w1C6ZEnjibqH3ErzB6ueWs/wugekCe6F8iBZayNmen/0ffkCEqVOIwRPdkNQN91ADyN+/U2IOQ==}
 
   '@salla.sa/twilight-tailwind-theme@2.14.313':
     resolution: {integrity: sha512-chH7QgvWdd/BYieF/O7lq7pLkiKANBoFQOU070WTTqys85ifEY5Ob9+0VaEfcLZPeVoEtgZVrMA68vx1Rn8RrQ==}
 
+  '@salla.sa/twilight-tailwind-theme@2.14.345':
+    resolution: {integrity: sha512-UUCB+5Qj/iLT7ARen6n1F5qxqcZSP5khQOdjzbU0FWQ9hlkfCt1dG1RXVVCcay/89h1esKvj96AAkXsu/0tvkw==}
+
   '@salla.sa/twilight@2.14.313':
     resolution: {integrity: sha512-RViS2TiMLHLuKjv+sPQl6l4NYV+WabroT3CtSO/Flzfo4ubNzKVZdv7zC4mwopt9o6XDG6+iFWLLokY83Sb/uQ==}
+    peerDependencies:
+      webpack: ^4 || ^5
+
+  '@salla.sa/twilight@2.14.345':
+    resolution: {integrity: sha512-3HdqpC4oxvRX02JT+9vAhl2wIWPjrwACaiPvEEc03KEF/XpwFR4wTuqsmdgw81ibtrgm9M8plzIrLKfxTdKnAA==}
     peerDependencies:
       webpack: ^4 || ^5
 
@@ -1062,11 +1073,11 @@ packages:
   '@types/json-schema@7.0.15':
     resolution: {integrity: sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA==}
 
-  '@types/node@20.19.27':
-    resolution: {integrity: sha512-N2clP5pJhB2YnZJ3PIHFk5RkygRX5WO/5f0WC08tp0wd+sv0rsJk3MqWn3CbNmT2J505a5336jaQj4ph1AdMug==}
+  '@types/node@20.19.30':
+    resolution: {integrity: sha512-WJtwWJu7UdlvzEAUm484QNg5eAoq5QR08KDNx7g45Usrs2NtOPiX8ugDqmKdXkyL03rBqU5dYNYVQetEpBHq2g==}
 
-  '@types/node@25.0.3':
-    resolution: {integrity: sha512-W609buLVRVmeW693xKfzHeIV6nJGGz98uCPfeXI1ELMLXVeKYZ9m15fAMSaUPBHYLGFsVRcMmSCksQOrZV9BYA==}
+  '@types/node@25.2.0':
+    resolution: {integrity: sha512-DZ8VwRFUNzuqJ5khrvwMXHmvPe+zGayJhr2CDNiKB1WBE1ST8Djl00D0IC4vvNmHMdj6DlbYRIaFE7WHjlDl5w==}
 
   '@types/yargs-parser@21.0.3':
     resolution: {integrity: sha512-I4q9QU9MQv4oEOz4tAHJtNz1cwuLxn2F3xcc2iV5WdqLPpUnj30aUuxt1mAxYTG+oe8CZMV/+6rU4S4gRDzqtQ==}
@@ -1229,6 +1240,9 @@ packages:
 
   axios@1.13.2:
     resolution: {integrity: sha512-VPk9ebNqPcy5lRGuSlKx752IlDatOjT9paPlm8A7yOuW2Fbvp4X3JznJtT4f0GzGLLiWE9W8onz51SqLYwzGaA==}
+
+  axios@1.13.4:
+    resolution: {integrity: sha512-1wVkUaAO6WyaYtCkcYCOx12ZgpGf9Zif+qXa4n+oYzK558YryKqiL6UWwd5DqiH3VRW0GYhTZQ/vlgJrCoNQlg==}
 
   babel-loader-exclude-node-modules-except@1.2.1:
     resolution: {integrity: sha512-kp/JcdRhhYKprE9fYRquyasqtrdRKXqBj0BVGB9OYxEzdBTpD/8e6w1K1gafyHgntj7f9JxLhi4phOrnCMKD6Q==}
@@ -1742,8 +1756,8 @@ packages:
     peerDependencies:
       filepond: '>=4.x <5.x'
 
-  filepond@4.32.10:
-    resolution: {integrity: sha512-uflpIL+rfAgsYk7HgXugh7ELlHNHLTPtIHfvuq0gv3x2qNfVxdGA6T7RPxMh9Vji8ysXstXkDHVXQ4hY38MPTQ==}
+  filepond@4.32.11:
+    resolution: {integrity: sha512-+uHkc/XNksMMy2S+x5MGxTuA97NqzBBwmoixn3tqGELa4BgqJ+PBiWL3YeRamqAoYguT7t/au3s7ams2jjMshA==}
 
   fill-range@7.1.1:
     resolution: {integrity: sha512-YsGpe3WHLK8ZYi4tWDg2Jy3ebRz2rXowDxnld4bkQB00cc/1Zw9AWnC0i9ztDJitivtQvaI9KaLyKrc+hBW0yg==}
@@ -2012,6 +2026,9 @@ packages:
 
   lodash@4.17.21:
     resolution: {integrity: sha512-v2kDEe57lecTulaDIuNTPy3Ry4gLGJ6Z1O3vE1krgXZNrsQ+LFTGHVxVjcXPs17LhbZVGedAJv8XZ1tvj5FvSg==}
+
+  lodash@4.17.23:
+    resolution: {integrity: sha512-LgVTMpQtIopCi79SJeDiP0TfWi5CNEc/L/aRdTh3yIvmZXTnheWpKjSZhnvMl8iXbC1tFg9gdHHDMLoV7CnG+w==}
 
   lru-cache@11.1.0:
     resolution: {integrity: sha512-QIXZUBJUx+2zHUdQujWejBkcD9+cs94tLn0+YL8UrCh+D5sCXZ4c7LaEH48pNwRY3MLDgqUFyhlCyjJPf1WP0A==}
@@ -3958,7 +3975,7 @@ snapshots:
       '@jest/schemas': 29.6.3
       '@types/istanbul-lib-coverage': 2.0.6
       '@types/istanbul-reports': 3.0.4
-      '@types/node': 25.0.3
+      '@types/node': 25.2.0
       '@types/yargs': 17.0.33
       chalk: 4.1.2
 
@@ -4075,9 +4092,9 @@ snapshots:
       '@parcel/watcher-win32-x64': 2.5.4
     optional: true
 
-  '@salla.sa/applepay@2.14.313':
+  '@salla.sa/applepay@2.14.345':
     dependencies:
-      axios: 1.13.2
+      axios: 1.13.4
     transitivePeerDependencies:
       - debug
 
@@ -4088,20 +4105,27 @@ snapshots:
       lodash: 4.17.21
       store: 2.0.12
 
-  '@salla.sa/twilight-components@2.14.313(@jitsu/protocols@1.10.0)(@types/dlv@1.1.5)(webpack@5.103.0)':
+  '@salla.sa/base@2.14.345':
     dependencies:
-      '@salla.sa/applepay': 2.14.313
-      '@salla.sa/twilight': 2.14.313(@jitsu/protocols@1.10.0)(@types/dlv@1.1.5)(webpack@5.103.0)
-      '@salla.sa/twilight-tailwind-theme': 2.14.313
-      '@types/node': 20.19.27
+      '@types/applepayjs': 14.0.9
+      eventemitter2: 6.4.9
+      lodash: 4.17.23
+      store: 2.0.12
+
+  '@salla.sa/twilight-components@2.14.345(@jitsu/protocols@1.10.0)(@types/dlv@1.1.5)(webpack@5.103.0)':
+    dependencies:
+      '@salla.sa/applepay': 2.14.345
+      '@salla.sa/twilight': 2.14.345(@jitsu/protocols@1.10.0)(@types/dlv@1.1.5)(webpack@5.103.0)
+      '@salla.sa/twilight-tailwind-theme': 2.14.345
+      '@types/node': 20.19.30
       animejs: 3.2.2
-      filepond: 4.32.10
-      filepond-plugin-file-poster: 2.5.2(filepond@4.32.10)
-      filepond-plugin-file-validate-size: 2.2.8(filepond@4.32.10)
-      filepond-plugin-file-validate-type: 1.2.9(filepond@4.32.10)
-      filepond-plugin-image-edit: 1.6.3(filepond@4.32.10)
-      filepond-plugin-image-exif-orientation: 1.0.11(filepond@4.32.10)
-      filepond-plugin-image-preview: 4.6.12(filepond@4.32.10)
+      filepond: 4.32.11
+      filepond-plugin-file-poster: 2.5.2(filepond@4.32.11)
+      filepond-plugin-file-validate-size: 2.2.8(filepond@4.32.11)
+      filepond-plugin-file-validate-type: 1.2.9(filepond@4.32.11)
+      filepond-plugin-image-edit: 1.6.3(filepond@4.32.11)
+      filepond-plugin-image-exif-orientation: 1.0.11(filepond@4.32.11)
+      filepond-plugin-image-preview: 4.6.12(filepond@4.32.11)
       flatpickr: 4.6.13
       google-maps: 4.3.3
       intl-tel-input: 18.5.3
@@ -4118,11 +4142,29 @@ snapshots:
 
   '@salla.sa/twilight-tailwind-theme@2.14.313': {}
 
+  '@salla.sa/twilight-tailwind-theme@2.14.345': {}
+
   '@salla.sa/twilight@2.14.313(@jitsu/protocols@1.10.0)(@types/dlv@1.1.5)(webpack@5.103.0)':
     dependencies:
       '@jitsu/js': 1.10.4(@jitsu/protocols@1.10.0)(@types/dlv@1.1.5)
       '@salla.sa/base': 2.14.313
       axios: 1.13.2
+      infinite-scroll: 4.0.1
+      jwt-decode: 4.0.0
+      lang.js: 1.1.14
+      webpack: 5.103.0(webpack-cli@5.1.4)
+      websocket: 1.0.35
+    transitivePeerDependencies:
+      - '@jitsu/protocols'
+      - '@types/dlv'
+      - debug
+      - supports-color
+
+  '@salla.sa/twilight@2.14.345(@jitsu/protocols@1.10.0)(@types/dlv@1.1.5)(webpack@5.103.0)':
+    dependencies:
+      '@jitsu/js': 1.10.4(@jitsu/protocols@1.10.0)(@types/dlv@1.1.5)
+      '@salla.sa/base': 2.14.345
+      axios: 1.13.4
       infinite-scroll: 4.0.1
       jwt-decode: 4.0.0
       lang.js: 1.1.14
@@ -4182,11 +4224,11 @@ snapshots:
 
   '@types/json-schema@7.0.15': {}
 
-  '@types/node@20.19.27':
+  '@types/node@20.19.30':
     dependencies:
       undici-types: 6.21.0
 
-  '@types/node@25.0.3':
+  '@types/node@25.2.0':
     dependencies:
       undici-types: 7.16.0
 
@@ -4362,6 +4404,14 @@ snapshots:
       postcss-value-parser: 4.2.0
 
   axios@1.13.2:
+    dependencies:
+      follow-redirects: 1.15.11
+      form-data: 4.0.5
+      proxy-from-env: 1.1.0
+    transitivePeerDependencies:
+      - debug
+
+  axios@1.13.4:
     dependencies:
       follow-redirects: 1.15.11
       form-data: 4.0.5
@@ -4848,31 +4898,31 @@ snapshots:
     optionalDependencies:
       picomatch: 4.0.3
 
-  filepond-plugin-file-poster@2.5.2(filepond@4.32.10):
+  filepond-plugin-file-poster@2.5.2(filepond@4.32.11):
     dependencies:
-      filepond: 4.32.10
+      filepond: 4.32.11
 
-  filepond-plugin-file-validate-size@2.2.8(filepond@4.32.10):
+  filepond-plugin-file-validate-size@2.2.8(filepond@4.32.11):
     dependencies:
-      filepond: 4.32.10
+      filepond: 4.32.11
 
-  filepond-plugin-file-validate-type@1.2.9(filepond@4.32.10):
+  filepond-plugin-file-validate-type@1.2.9(filepond@4.32.11):
     dependencies:
-      filepond: 4.32.10
+      filepond: 4.32.11
 
-  filepond-plugin-image-edit@1.6.3(filepond@4.32.10):
+  filepond-plugin-image-edit@1.6.3(filepond@4.32.11):
     dependencies:
-      filepond: 4.32.10
+      filepond: 4.32.11
 
-  filepond-plugin-image-exif-orientation@1.0.11(filepond@4.32.10):
+  filepond-plugin-image-exif-orientation@1.0.11(filepond@4.32.11):
     dependencies:
-      filepond: 4.32.10
+      filepond: 4.32.11
 
-  filepond-plugin-image-preview@4.6.12(filepond@4.32.10):
+  filepond-plugin-image-preview@4.6.12(filepond@4.32.11):
     dependencies:
-      filepond: 4.32.10
+      filepond: 4.32.11
 
-  filepond@4.32.10: {}
+  filepond@4.32.11: {}
 
   fill-range@7.1.1:
     dependencies:
@@ -5039,7 +5089,7 @@ snapshots:
   jest-util@29.7.0:
     dependencies:
       '@jest/types': 29.6.3
-      '@types/node': 25.0.3
+      '@types/node': 25.2.0
       chalk: 4.1.2
       ci-info: 3.9.0
       graceful-fs: 4.2.11
@@ -5047,13 +5097,13 @@ snapshots:
 
   jest-worker@27.5.1:
     dependencies:
-      '@types/node': 25.0.3
+      '@types/node': 25.2.0
       merge-stream: 2.0.0
       supports-color: 8.1.1
 
   jest-worker@29.7.0:
     dependencies:
-      '@types/node': 25.0.3
+      '@types/node': 25.2.0
       jest-util: 29.7.0
       merge-stream: 2.0.0
       supports-color: 8.1.1
@@ -5105,6 +5155,8 @@ snapshots:
   lodash.uniq@4.5.0: {}
 
   lodash@4.17.21: {}
+
+  lodash@4.17.23: {}
 
   lru-cache@11.1.0: {}
 

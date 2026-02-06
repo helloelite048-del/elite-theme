@@ -3,10 +3,10 @@
     "ar": "ايليت ثيم",
     "en": "Elite Theme"
   },
-  "unique_name": "elite_luxury_theme",
+  "unique_name": "elite_theme",
   "version": "1.0.0",
   "author": "Marwan | elite theme",
-  "repository": "    https://github.com/helloelite048-del/elite-theme",
+  "repository": "https://github.com/helloelite048-del/elite-theme",
   "support_url": "https://salla.sa",
   "engines": {
     "twilight": "1.2.0"
@@ -17,7 +17,18 @@
     "color",
     "breadcrumb",
     "unite-cards-height",
-    "filters"
+    "filters",
+    "component-featured-products",
+    "component-fixed-banner",
+    "component-fixed-products",
+    "component-products-slider",
+    "component-photos-slider",
+    "component-parallax-background",
+    "component-testimonials",
+    "component-square-photos",
+    "component-store-features",
+    "component-youtube",
+    "menu-images"
   ],
   "settings": "src/settings.json",
   "components": []

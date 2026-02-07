@@ -1,11 +1,11 @@
 {
   "name": {
-    "ar": "ايليت ثيم",
+    "ar": "إيليت ثيم",
     "en": "Elite Theme"
   },
   "unique_name": "elite_theme",
   "version": "1.0.0",
-  "author": "Marwan | elite theme",
+  "author": "Marwan",
   "repository": "https://github.com/helloelite048-del/elite-theme",
   "support_url": "https://salla.sa",
   "engines": {
@@ -15,11 +15,7 @@
     "mega-menu",
     "fonts",
     "color",
-    "breadcrumb",
-    "unite-cards-height",
-    "filters",
-    "quick-view"
+    "breadcrumb"
   ],
-  "settings": "src/settings.json",
-  "components": []
+  "settings": "src/settings.json"
 }
